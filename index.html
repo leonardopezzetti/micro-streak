@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Micro study streak</title>
-<meta name="claude:search" content="A Duolingo-style study streak for a Microeconomics course. Each chapter is a unit with a winding path of round lesson buttons, one per concept, unlocked in order. Each concept has five exercises from beginner to extreme, many taken from past exams; solving them earns XP and keeps the daily streak alive. Random true-or-false pop-ups with explanations review concepts already practised.">
+<meta name="claude:search" content="A Duolingo-style study streak for a Microeconomics course. Chapters are units with a winding path of concepts unlocked in order, each with five exercises from beginner to extreme, many from past exams. A daily workout mixes spaced reviews, an error notebook and new exercises; streak freezes, surprise chests, lucky questions, combos, achievements, an exam simulation and a countdown to the general exam keep the habit going.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131f24);--card:light-dark(#fff,#1a2a31);--soft:light-dark(#f7f7f7,#202f36);--line:light-dark(#e5e5e5,#37464f);--ink:light-dark(#3c3c3c,#f1f7fb);--mute:light-dark(#777,#a0b0b8);--off:light-dark(#e5e5e5,#37464f);--offd:light-dark(#c4c4c4,#26343b);--green:#58cc02;--greend:#58a700;--orange:#ff9600;--oranged:#e07b00;--yellow:#ffc800;--blue:#1cb0f6;--blued:#1899d6;--red:#ff4b4b;--redd:#d33131;--okbg:light-dark(#d7ffb8,#1f3a12);--okink:light-dark(#58a700,#79d634);--nobg:light-dark(#ffdfe0,#3d1d1f);--noink:light-dark(#ea2b2b,#ff7878)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131f24);--card:light-dark(#fff,#1a2a31);--soft:light-dark(#f7f7f7,#202f36);--line:light-dark(#e5e5e5,#37464f);--ink:light-dark(#3c3c3c,#f1f7fb);--mute:light-dark(#777,#a0b0b8);--off:light-dark(#e5e5e5,#37464f);--offd:light-dark(#c4c4c4,#26343b);--green:#58cc02;--greend:#58a700;--orange:#ff9600;--oranged:#e07b00;--yellow:#ffc800;--yellowd:#e5a800;--blue:#1cb0f6;--blued:#1899d6;--red:#ff4b4b;--redd:#d33131;--purple:#ce82ff;--purpled:#a568cc;--ice:#84d8ff;--okbg:light-dark(#d7ffb8,#1f3a12);--okink:light-dark(#58a700,#79d634);--nobg:light-dark(#ffdfe0,#3d1d1f);--noink:light-dark(#ea2b2b,#ff7878);--bluebg:light-dark(#ddf4ff,#1d3a48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -19,89 +19,143 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .btn{min-height:50px;padding:0 22px;border:0;border-radius:16px;background:var(--green);color:#fff;font-weight:900;font-size:16px;letter-spacing:.4px;text-transform:uppercase;box-shadow:0 4px 0 var(--greend);transition:transform .06s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--greend)}
-.btn:disabled{background:var(--off);color:var(--mute);box-shadow:0 4px 0 var(--offd);cursor:default}
+.btn.btn:disabled{background:var(--off);color:var(--mute);box-shadow:0 4px 0 var(--offd);cursor:default}
 .btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blued)}
 .btn.red{background:var(--red);box-shadow:0 4px 0 var(--redd)}
+.btn.purple{background:var(--purple);box-shadow:0 4px 0 var(--purpled)}
+.btn.white{background:#fff;color:var(--greend);box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .btn.ghost{background:var(--card);color:var(--blue);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.card{border:2px solid var(--line);border-radius:18px;padding:16px}
+.card h2{margin:0;font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.card h2 svg{width:28px;height:28px;flex:none}
+.card p{margin:4px 0 12px;color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-.top>div{max-width:760px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px max(16px,4vw)}
+.top>.in{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px max(16px,4vw)}
 .top b{font-weight:900;font-size:18px}
-.top .name{flex:1;font-weight:900;color:var(--green);font-size:21px;letter-spacing:-.3px}
-.stat{display:flex;align-items:center;gap:6px}
+.top .name{flex:1;font-weight:900;color:var(--green);font-size:21px;letter-spacing:-.3px;white-space:nowrap}
+@media(max-width:420px){.top>.in{gap:10px}.top .name{font-size:18px}}
+.stat{display:flex;align-items:center;gap:5px}
 .stat svg{width:26px;height:26px}
-#sTop{color:var(--orange)}#xTop{color:var(--blue)}
+#sTop{color:var(--orange)}#xTop{color:var(--blue)}#fTop{color:var(--blued)}
+.mute{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
+.mute svg{width:24px;height:24px}
+.boostbar{display:none;background:var(--purple);color:#fff;text-align:center;font-weight:900;font-size:14px;padding:4px 10px}
+.boostbar.show{display:block}
 </style>
-<header class="top"><div>
+<header class="top"><div class="in">
   <span class="name">micro streak</span>
   <span class="stat" title="Day streak"><svg viewBox="0 0 32 32" id="flameTop"></svg><b id="sTop">0</b></span>
+  <span class="stat" title="Streak freezes"><svg viewBox="0 0 32 32" id="iceTop"></svg><b id="fTop">0</b></span>
   <span class="stat" title="Total XP"><svg viewBox="0 0 32 32"><path d="M16 3l11 7v12l-11 7-11-7V10z" fill="#1cb0f6"/><path d="M16 3l11 7-11 7-11-7z" fill="#84d8ff"/><path d="M16 17v12l-11-7V10z" fill="#1899d6"/></svg><b id="xTop">0</b></span>
-</div></header>
+  <button class="mute" id="muteBtn" aria-label="Sound on" aria-pressed="false"></button>
+</div><div class="boostbar" id="boostbar"></div></header>
 
 <style>
-.hero{max-width:760px;margin:auto;padding:20px max(16px,4vw) 4px;display:grid;gap:14px}
+.hero{max-width:760px;margin:auto;padding:18px max(16px,4vw) 4px;display:grid;gap:14px}
 .flame{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 16px;background:linear-gradient(160deg,#ffb020,#ff9600 55%,#ff7a00);color:#fff;box-shadow:0 5px 0 var(--oranged)}
 .flame.cold{background:var(--soft);color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
 .flame .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .flame .n{font-size:64px;line-height:.95;font-weight:900;letter-spacing:-2px}
 .flame .lbl{font-size:20px;font-weight:900}
-.flame p{margin:6px 0 0;font-size:15px;opacity:.92;max-width:34ch}
+.flame p{margin:6px 0 0;font-size:15px;opacity:.92;max-width:36ch}
 .flame svg.big{width:104px;height:104px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;padding:12px 8px 10px;border-radius:16px;background:rgba(255,255,255,.16);text-align:center}
+.frz{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px 4px 6px;border-radius:12px;background:rgba(255,255,255,.2);font-size:14px;font-weight:800}
+.flame.cold .frz{background:var(--card);border:2px solid var(--line)}
+.frz svg{width:22px;height:22px;flex:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;padding:12px 8px 10px;border-radius:16px;background:rgba(255,255,255,.16);text-align:center}
 .flame.cold .week{background:var(--card);border:2px solid var(--line)}
 .week span{font-size:13px;font-weight:800;opacity:.9}
 .week i{display:grid;place-items:center;margin:5px auto 0;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.28);font-style:normal}
 .flame.cold .week i{background:var(--off)}
 .week i.on{background:#fff}
+.week i.ice{background:var(--ice)}
 .week i.today{box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .flame.cold .week i.today{box-shadow:0 0 0 3px var(--orange)}
 .week i svg{width:20px;height:20px}
+.daily{border-radius:22px;padding:18px;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greend);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.daily svg.dum{width:70px;height:70px}
+.daily h2{margin:0;font-size:21px;font-weight:900}
+.daily p{margin:2px 0 12px;font-size:14px;opacity:.95}
+.daily .btn{width:100%}
 .chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .chip{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center}
 .chip svg{width:30px;height:30px;grid-row:1/3}
 .chip b{font-size:20px;font-weight:900;line-height:1.1}
 .chip span{font-size:13px;color:var(--mute);line-height:1.2}
 @media(max-width:480px){.chip{grid-template-columns:minmax(0,1fr);text-align:center;padding:10px 6px}.chip svg{grid-row:auto;margin:0 auto 2px}}
-.parts{border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:12px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:620px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tools .card{display:flex;flex-direction:column}
+.tools .card .acts2{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tools .card .acts2 .btn{flex:1 1 auto}
+.count{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.count .days{font-size:40px;font-weight:900;line-height:1;color:var(--purple)}
+.count .days small{font-size:15px;color:var(--mute);margin-left:4px}
+.count input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--soft);font-weight:800}
+.ready{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.ready small{color:var(--mute);font-weight:800}
+.bar{height:16px;border-radius:9px;background:var(--off);overflow:hidden;grid-column:1/-1}
+.bar span{display:block;height:100%;border-radius:9px;background:var(--green);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);transition:width .5s}
+.bar.pu span{background:var(--purple)}.bar.bl span{background:var(--blue)}
+.parts{display:grid;gap:12px}
 .pbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
 .pbar small{color:var(--mute);font-weight:800}
-.pbar .bar{grid-column:1/-1;height:16px;border-radius:9px;background:var(--off);overflow:hidden}
-.pbar .bar span{display:block;height:100%;border-radius:9px;background:var(--green);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);transition:width .5s}
-.pbar:nth-child(2) .bar span{background:var(--blue)}
-.review{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.review p{margin:0;color:var(--mute);font-size:14px;flex:1 1 220px}
 #saveNote{margin:0;font-size:13px;color:var(--mute)}
 </style>
 <section class="hero">
   <div class="flame cold" id="flameCard">
     <div class="head">
-      <div><div class="n" id="sBig">0</div><div class="lbl">day streak</div><p id="sMsg">Solve one exercise today to start your streak.</p></div>
+      <div><div class="n" id="sBig">0</div><div class="lbl">day streak</div><p id="sMsg">Solve one exercise today to start your streak.</p>
+      <span class="frz" id="frz"></span></div>
       <svg class="big" viewBox="0 0 32 32" id="flameBig"></svg>
     </div>
     <div class="week" id="week"></div>
   </div>
+
+  <div class="daily">
+    <svg class="dum" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".22"/><rect x="12" y="24" width="8" height="16" rx="3" fill="#fff"/><rect x="44" y="24" width="8" height="16" rx="3" fill="#fff"/><rect x="6" y="27" width="7" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="51" y="27" width="7" height="10" rx="3" fill="#fff" opacity=".8"/><rect x="19" y="29" width="26" height="6" rx="3" fill="#fff"/></svg>
+    <div><h2 id="dTitle">Today's workout</h2><p id="dMsg">5 exercises picked for you.</p><button class="btn white" id="dBtn">Start</button></div>
+  </div>
+
   <div class="chips3">
     <div class="chip"><svg viewBox="0 0 32 32"><path d="M16 3l11 7v12l-11 7-11-7V10z" fill="#1cb0f6"/><path d="M16 3l11 7-11 7-11-7z" fill="#84d8ff"/><path d="M16 17v12l-11-7V10z" fill="#1899d6"/></svg><b id="xBig">0</b><span>total XP</span></div>
     <div class="chip"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#58cc02"/><path d="M9.5 16.5l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="cBig">0</b><span>concepts done</span></div>
     <div class="chip"><svg viewBox="0 0 32 32"><path d="M8 5h16v6a8 8 0 01-16 0z" fill="#ffc800"/><path d="M8 7H4a5 5 0 005 6M24 7h4a5 5 0 01-5 6" fill="none" stroke="#e5a800" stroke-width="2.4"/><rect x="13" y="18" width="6" height="6" fill="#e5a800"/><rect x="9" y="24" width="14" height="4" rx="2" fill="#ffc800"/></svg><b id="best">0</b><span>best streak</span></div>
   </div>
-  <div class="parts">
-    <div class="pbar"><span>Part 1 · First partial</span><small id="p1n">0/0</small><div class="bar"><span id="p1b" style="width:0"></span></div></div>
-    <div class="pbar"><span>Part 2 · Second partial</span><small id="p2n">0/0</small><div class="bar"><span id="p2b" style="width:0"></span></div></div>
+
+  <div class="tools">
+    <div class="card"><h2><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="3" fill="#ff4b4b"/><rect x="10" y="9" width="12" height="3" rx="1.5" fill="#fff"/><rect x="10" y="15" width="9" height="3" rx="1.5" fill="#fff" opacity=".8"/><circle cx="23" cy="23" r="6" fill="#ffc800"/><path d="M23 20v3.5M23 26v.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Error notebook</h2>
+      <p id="eMsg">Every wrong answer lands here until you solve it twice, on two different days.</p>
+      <div class="acts2"><button class="btn red sm" id="eBtn">Fix errors</button></div></div>
+    <div class="card"><h2><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="12" fill="#ce82ff"/><circle cx="16" cy="17" r="8.5" fill="#fff"/><path d="M16 11v6l4 3" stroke="#a568cc" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="13" y="2" width="6" height="4" rx="2" fill="#a568cc"/></svg>Exam simulation</h2>
+      <p id="simMsg">10 mixed exercises (medium to extreme) in 25 minutes, graded out of 30.</p>
+      <div class="acts2"><button class="btn purple sm" data-sim="1">Part 1</button><button class="btn purple sm" data-sim="2">Part 2</button><button class="btn purple sm" data-sim="0">General</button></div></div>
+    <div class="card"><h2><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1cb0f6"/><path d="M12.2 12.5a4 4 0 117 2.6c-1.4 1.3-3.2 2-3.2 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.9" fill="#fff"/></svg>Quick review</h2>
+      <p>True-or-false questions on concepts you have practised, with the reason under each answer.</p>
+      <div class="acts2"><button class="btn blue sm" id="reviewBtn">True or false</button></div></div>
+    <div class="card count"><div><h2><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="#ce82ff"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#a568cc"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#a568cc"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#a568cc"/><path d="M10 20l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>General exam</h2></div>
+      <div></div>
+      <div class="days" id="cdDays">–</div>
+      <input type="date" id="cdDate" aria-label="Date of the general exam">
+      <div class="ready"><span>Readiness</span><small id="rdN">0%</small><div class="bar pu"><span id="rdB" style="width:0"></span></div></div>
+    </div>
   </div>
-  <div class="review">
-    <p>Quick true-or-false questions on concepts you have already practised, with the reason under each answer.</p>
-    <button class="btn blue" id="reviewBtn">Quick review</button>
+
+  <div class="card parts">
+    <div class="pbar"><span>Part 1 · First partial</span><small id="p1n">0/0</small><div class="bar"><span id="p1b" style="width:0"></span></div></div>
+    <div class="pbar"><span>Part 2 · Second partial</span><small id="p2n">0/0</small><div class="bar bl"><span id="p2b" style="width:0"></span></div></div>
   </div>
   <p id="saveNote">Loading your progress…</p>
 </section>
 
 <style>
-main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
+main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 30px}
 .part{margin:34px 0 4px;font-size:15px;font-weight:900;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
 .unit{margin:14px 0 10px;border-radius:16px;padding:16px 18px;color:#fff;background:var(--c);box-shadow:0 4px 0 var(--d);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .unit.lock{background:var(--off);color:var(--mute);box-shadow:0 4px 0 var(--offd)}
@@ -114,53 +168,71 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
 .node{flex:none;position:relative;width:72px;height:66px;border:0;border-radius:50%;background:var(--off);box-shadow:0 7px 0 var(--offd);display:grid;place-items:center;transition:transform .08s}
 .node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--offd)}
 .node svg{width:34px;height:34px}
-.node.open,.node.done{background:var(--c);box-shadow:0 7px 0 var(--d)}
-.node.open:active,.node.done:active{box-shadow:0 2px 0 var(--d)}
-.node.done{background:var(--yellow);box-shadow:0 7px 0 #e5a800}
+.node.open{background:var(--c);box-shadow:0 7px 0 var(--d)}
+.node.open:active{box-shadow:0 2px 0 var(--d)}
+.node.done{background:var(--yellow);box-shadow:0 7px 0 var(--yellowd)}
+.node.due{background:light-dark(#ffe58a,#7a6a2a);box-shadow:0 7px 0 light-dark(#d9b84a,#5a4c1a)}
+.node.done:active,.node.due:active{box-shadow:0 2px 0 var(--yellowd)}
 .node.next::after{content:"";position:absolute;left:-11px;right:-11px;top:-11px;bottom:-18px;border:4px solid var(--c);border-radius:50%;pointer-events:none}
 .node.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.lab{flex:0 1 200px;font-size:15px;line-height:1.25}
+.lab{flex:0 1 210px;font-size:15px;line-height:1.25}
 @media(max-width:520px){.row{padding-left:calc(32% - 36px + var(--o) * .5)}.lab{flex:1 1 auto}}
 .lab em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:700;margin-top:2px}
+.lab em.due{color:var(--oranged)}
 .row.lock .lab{color:var(--mute)}
 .pips{display:flex;gap:4px;margin-top:5px}
 .pips i{width:16px;height:7px;border-radius:4px;background:var(--off)}
 .pips i.on{background:var(--c)}
 .row.done .pips i.on{background:var(--yellow)}
-.bub{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);background:var(--card);color:var(--c);border:2px solid var(--line);font-weight:900;font-size:14px;padding:5px 11px;border-radius:12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;text-transform:uppercase;letter-spacing:.4px}
+.bub{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--card);color:var(--c);border:2px solid var(--line);font-weight:900;font-size:14px;padding:5px 11px;border-radius:12px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;text-transform:uppercase;letter-spacing:.4px;z-index:1}
 .bub::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;background:var(--card);border:2px solid var(--line);border-top:0;border-left:0;transform:translate(-50%,-5px) rotate(45deg)}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
+.achs{max-width:760px;margin:0 auto;padding:0 max(16px,4vw) 90px}
+.achs h2{font-size:22px;font-weight:900;margin:10px 0 4px}
+.achs>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ach{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.ach svg{width:52px;height:52px}
+.ach b{display:block;font-size:15px;font-weight:900;line-height:1.2;margin-top:4px}
+.ach span{display:block;font-size:12px;color:var(--mute);line-height:1.3;margin-top:2px}
+.ach.lock svg{filter:grayscale(1);opacity:.35}
+.ach.lock b{color:var(--mute)}
 </style>
 <main id="units"></main>
+<section class="achs"><h2>Achievements</h2><p id="achN">0 unlocked</p><div class="agrid" id="agrid"></div></section>
 
 <style>
 .sheet{position:fixed;inset:0;z-index:20;display:none;background:light-dark(rgba(0,0,0,.35),rgba(0,0,0,.6));place-items:center;padding:16px}
 .sheet.show{display:grid}
 .panel{width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border-radius:22px;display:flex;flex-direction:column}
 @media(max-width:560px){.sheet{padding:0}.panel{width:100%;height:100dvh;max-height:none;border-radius:0}}
-.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px 6px}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px 6px}
 .x{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
 .x svg{width:22px;height:22px}
 .prog{height:16px;border-radius:9px;background:var(--off);overflow:hidden}
 .prog span{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .4s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.combo{display:flex;align-items:center;gap:2px;font-weight:900;color:var(--orange);font-size:16px;min-width:44px;justify-content:flex-end}
+.combo svg{width:22px;height:22px}
+.combo.pop{animation:pop .5s}
 .pb{padding:8px 22px 18px;flex:1}
-.ctitle{margin:4px 0 12px;color:var(--mute);font-size:14px;font-weight:800}
+.ctitle{margin:4px 0 12px;color:var(--mute);font-size:14px;font-weight:800;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kind{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-radius:8px;padding:2px 8px;color:#fff;background:var(--kc)}
+.timer{margin-left:auto;font-weight:900;color:var(--purpled);font-variant-numeric:tabular-nums}
 .lvls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .lvls button{min-height:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
-.lvls button[aria-current=true]{border-color:var(--blue);color:var(--blue);background:light-dark(#ddf4ff,#1d3a48)}
+.lvls button[aria-current=true]{border-color:var(--blue);color:var(--blue);background:var(--bluebg)}
 .lvls button.ok{color:var(--okink)}
 .lvls button.ok::before{content:"✓";font-weight:900}
-.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--lc)}
+.tag{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--lc)}
 .tag em{font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0;font-weight:800;border:2px solid var(--line);border-radius:8px;padding:0 6px}
 .q{font-size:21px;line-height:1.35;font-weight:800;margin:8px 0 18px;white-space:pre-line}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;min-height:56px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);font-weight:700;font-size:16px;line-height:1.3}
-.opt[aria-pressed=true]{border-color:var(--blue);background:light-dark(#ddf4ff,#1d3a48);color:light-dark(#1899d6,#84d8ff)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--bluebg);color:light-dark(#1899d6,#84d8ff)}
 .opt.right{border-color:var(--green);background:var(--okbg);color:var(--okink)}
 .opt.wrong{border-color:var(--red);background:var(--nobg);color:var(--noink)}
-.num{display:flex;gap:10px;align-items:center}
-.num input{flex:1;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid var(--line);background:var(--soft);font-size:20px;font-weight:800}
+.num input{width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid var(--line);background:var(--soft);font-size:20px;font-weight:800}
 .num input:focus{border-color:var(--blue);outline:none}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .pf{border-top:2px solid var(--line);padding:16px 22px 20px;display:grid;gap:12px}
@@ -172,17 +244,28 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
 .pf.ok .fb b{color:var(--okink)}.pf.no .fb b{color:var(--noink)}
 .fb p{margin:4px 0 0;font-size:15px}
 .fb .why{color:var(--ink);opacity:.9}
+.fb .perks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fb .perks span{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;border-radius:8px;padding:2px 8px;background:var(--card);color:var(--pc)}
 .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .acts .btn{flex:0 1 200px}
 @media(max-width:560px){.acts .btn{flex:1 1 140px}}
-.done-scr{text-align:center;padding:30px 10px 10px}
-.done-scr svg{width:130px;height:130px}
-.done-scr h2{margin:8px 0 4px;font-size:28px;font-weight:900;color:#e5a800}
-.done-scr p{margin:0 auto;color:var(--mute);max-width:36ch}
+.end{text-align:center;padding:24px 6px 6px}
+.end>svg{width:120px;height:120px}
+.end h2{margin:8px 0 4px;font-size:28px;font-weight:900;color:var(--yellowd)}
+.end>p{margin:0 auto;color:var(--mute);max-width:38ch}
+.sum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.sum div{border:2px solid var(--line);border-radius:14px;padding:8px 14px;min-width:96px}
+.sum b{display:block;font-size:22px;font-weight:900}
+.sum span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.chest{margin:18px auto 0;border:0;background:none;display:grid;justify-items:center;gap:6px;color:var(--mute);font-size:14px}
+.chest svg{width:110px;height:110px;animation:wob 1.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-7deg)}20%{transform:rotate(7deg)}30%{transform:rotate(0)}}
+.prize{margin:16px auto 0;padding:12px 16px;border-radius:16px;background:var(--bluebg);color:light-dark(#1899d6,#84d8ff);font-weight:900;font-size:18px;max-width:340px;animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.15)}}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="qText">
   <div class="panel">
-    <div class="ph"><button class="x" id="xBtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="prog"><span id="lProg"></span></div></div>
+    <div class="ph"><button class="x" id="xBtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><div class="prog"><span id="lProg"></span></div><span class="combo" id="combo" aria-live="polite"></span></div>
     <div class="pb" id="pBody"></div>
     <div class="pf" id="pFoot"></div>
   </div>
@@ -191,7 +274,7 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
 <style>
 .tfw{position:fixed;inset:0;z-index:30;display:none;place-items:end center;padding:16px;background:light-dark(rgba(0,0,0,.25),rgba(0,0,0,.5))}
 .tfw.show{display:grid}
-.tf{width:min(520px,100%);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:0 6px 0 var(--line);animation:up .3s;margin-bottom:max(0px,env(safe-area-inset-bottom))}
+.tf{width:min(520px,100%);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 18px 16px;box-shadow:0 6px 0 var(--line);animation:up .3s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .tf .tt{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .tf .tt svg{width:34px;height:34px;flex:none}
@@ -207,9 +290,19 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
 .tf .res.ok b{color:var(--okink)}.tf .res.no b{color:var(--noink)}
 .tf .res p{margin:4px 0 0;font-size:15px}
 .tf .res small{display:block;margin-top:4px;color:var(--mute);font-size:13px}
-.tf .after{display:none;gap:10px;justify-content:flex-end}
+.tf .after{display:none;gap:10px}
 .tf.ans .after{display:flex}
 .tf .after .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:45;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 6px 0 var(--line);transition:transform .25s;width:min(420px,calc(100% - 32px));display:flex;gap:10px;align-items:center}
+.toast svg{width:34px;height:34px;flex:none}
+.toast.show{transform:translate(-50%,0)}
+.cele{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:light-dark(rgba(255,255,255,.96),rgba(19,31,36,.96));padding:24px;text-align:center}
+.cele.show{display:grid}
+.cele svg{width:150px;height:150px;animation:pop .6s}
+.cele .n{font-size:72px;font-weight:900;color:var(--orange);line-height:1}
+.cele p{margin:6px auto 22px;color:var(--mute);font-size:17px;max-width:32ch}
+.cele .btn{width:min(320px,80vw)}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none;width:100%;height:100%}
 </style>
 <div class="tfw" id="tfw" role="dialog" aria-modal="true" aria-labelledby="tfS">
   <div class="tf" id="tf">
@@ -220,18 +313,6 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
     <div class="after"><button class="btn ghost" id="tfClose">Close</button><button class="btn blue" id="tfNext">Another one</button></div>
   </div>
 </div>
-
-<style>
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:40;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 6px 0 var(--line);transition:transform .25s;width:min(420px,calc(100% - 32px))}
-.toast.show{transform:translate(-50%,0)}
-.cele{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:light-dark(rgba(255,255,255,.96),rgba(19,31,36,.96));padding:24px;text-align:center}
-.cele.show{display:grid}
-.cele svg{width:150px;height:150px;animation:pop .6s}
-@keyframes pop{40%{transform:scale(1.18)}}
-.cele .n{font-size:72px;font-weight:900;color:var(--orange);line-height:1}
-.cele p{margin:6px auto 22px;color:var(--mute);font-size:17px;max-width:32ch}
-.cele .btn{width:min(320px,80vw)}
-</style>
 <div class="toast" id="toast" role="status"></div>
 <div class="cele" id="cele" role="dialog" aria-modal="true" aria-labelledby="cN"><div>
   <svg viewBox="0 0 32 32" id="flameCele"></svg>
@@ -239,10 +320,12 @@ main{max-width:760px;margin:auto;padding:4px max(16px,4vw) 90px}
   <p id="cMsg"></p>
   <button class="btn" id="cOk">Continue</button>
 </div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="application/json" id="bank">{"ex":{"u1c1":[{"t":"m","lv":1,"q":"In a single trade, the total surplus equals…","o":["the buyer's value minus the seller's cost","the price minus the seller's cost","the buyer's value minus the price","the price paid"],"ex":"Total surplus = value − cost. The price only decides how it is split between buyer and seller.","src":null},{"t":"n","lv":2,"q":"Bruno values a bike at 80, Carmen's cost is 50. They trade at 70. What is Bruno's surplus?","a":10.0,"tol":0.1,"ex":"Buyer surplus = value − price = 80 − 70 = 10 (Carmen gets 70 − 50 = 20).","src":null},{"t":"n","lv":3,"q":"Alan values a good at 10, Bruno at 8. Carmen's cost is 5 and she has one unit. If it goes to Bruno, what is the deadweight loss?","a":2.0,"tol":0.02,"ex":"Efficient: Alan gets it, surplus 10 − 5 = 5. With Bruno: 8 − 5 = 3. DWL = 5 − 3 = 2.","src":null},{"t":"n","lv":4,"q":"Buyers value a good at 12, 9, 6, 3. Sellers' costs are 2, 5, 8, 11 (one unit each). What is the maximum total surplus?","a":14.0,"tol":0.14,"ex":"Pair highest values with lowest costs while value ≥ cost: (12−2) + (9−5) = 14. The third pair (6 vs 8) would lose 2.","src":null},{"t":"n","lv":5,"q":"Same market (values 12, 9, 6, 3; costs 2, 5, 8, 11). A rule forces exactly 3 units to be traded, with the best possible pairing. What is the DWL?","a":2.0,"tol":0.02,"ex":"The 3rd unit pairs value 6 with cost 8: surplus −2. Total = 14 − 2 = 12, so DWL = 14 − 12 = 2.","src":null}],"u1c2":[{"t":"m","lv":1,"q":"The price of pasta rises. On the pasta demand graph this is…","o":["a movement along the demand curve","a shift of the demand curve to the left","a shift of the demand curve to the right","a shift of the supply curve"],"ex":"A change in the good's own price moves us along the curve; everything else shifts it.","src":"PS1"},{"t":"m","lv":2,"q":"Which change shifts the demand for pasta to the right (pasta is a normal good)?","o":["Consumers' income rises","The price of pasta falls","The price of rice (a substitute) falls","The number of consumers falls"],"ex":"Higher income raises demand for a normal good at every price: a rightward shift.","src":null},{"t":"n","lv":3,"q":"Demand Q = N·(0.002M − 0.3P + 0.1P_rice) with N = 1000, M = 500, P_rice = 2. What quantity is demanded at P = 2?","a":600.0,"tol":6.0,"ex":"Q = 1000·(1 − 0.6 + 0.2) = 600.","src":null},{"t":"n","lv":4,"q":"Same demand. If income rises from 500 to 600, by how much does quantity demanded rise at every price?","a":200.0,"tol":2.0,"ex":"ΔQ = N·0.002·ΔM = 1000·0.002·100 = 200: the whole curve shifts right by 200.","src":null},{"t":"n","lv":5,"q":"Same demand (N = 1000, M = 500). How much must P_rice rise to exactly offset a pasta price increase from 2 to 3?","a":3.0,"tol":0.03,"ex":"ΔQ from pasta price = −0.3·1 per consumer. Need +0.3 from rice: 0.1·ΔP_rice = 0.3 → ΔP_rice = 3.","src":null}],"u1c3":[{"t":"m","lv":1,"q":"Which of these is NOT held fixed along a supply curve?","o":["The price of the good","The number of firms","The technology","The price of inputs"],"ex":"The supply curve shows quantity at each price, holding number of firms, technology and input prices fixed.","src":null},{"t":"m","lv":2,"q":"The price of wheat (an input for pasta) rises. The pasta supply curve…","o":["shifts to the left","shifts to the right","does not move","becomes vertical"],"ex":"A higher input cost means firms supply less at every price.","src":null},{"t":"n","lv":3,"q":"Supply Q = N·100·P/P_input with N = 30 firms and P_input = 10. Quantity supplied at P = 2?","a":600.0,"tol":6.0,"ex":"Q = 30·100·2/10 = 600.","src":null},{"t":"n","lv":4,"q":"Same supply (N = 30, P_input = 10). If P_input rises to 15, what is the new quantity supplied at P = 2?","a":400.0,"tol":4.0,"ex":"Q = 30·100·2/15 = 400: supply shifts left.","src":null},{"t":"n","lv":5,"q":"Demand Q = 1200 − 300P. Supply Q = 30·100·P/P_input. With P_input = 10 the price is 2. What is the equilibrium price if P_input becomes 15?","a":2.4,"tol":0.024,"ex":"New supply Q = 200P. 1200 − 300P = 200P → P = 2.4 (Q = 480).","src":null}],"u1c4":[{"t":"m","lv":1,"q":"At a price above the equilibrium price there is…","o":["excess supply, and the price tends to fall","excess demand, and the price tends to rise","excess supply, and the price tends to rise","no trade at all"],"ex":"Above P* sellers want to sell more than buyers want to buy: sellers are rationed and cut prices.","src":null},{"t":"n","lv":2,"q":"Demand Q = 100 − 2P, supply Q = 3P. Equilibrium price?","a":20.0,"tol":0.2,"ex":"100 − 2P = 3P → P = 20 (Q = 60).","src":null},{"t":"n","lv":3,"q":"Demand Q = 100 − 2P, supply Q = 3P. At P = 25, how large is the excess supply?","a":25.0,"tol":0.25,"ex":"Supply 75, demand 50: excess supply 25.","src":null},{"t":"n","lv":4,"q":"Demand Q = 100 − 2P, supply Q = 3P. A drought shifts supply to Q = 3P − 20. New equilibrium quantity?","a":52.0,"tol":0.52,"ex":"100 − 2P = 3P − 20 → P = 24, Q = 52 (price up, quantity down).","src":null},{"t":"m","lv":5,"q":"Italian olive oil 2021–24: a drought hit production while tastes did not change. What do we expect, and why?","o":["Price up, quantity down: supply shifts left and we move north-west along demand","Price up, quantity up: demand shifts right","Price down, quantity down: demand shifts left","Price and quantity unchanged: shocks cancel"],"ex":"A supply shock moves the equilibrium along the demand curve: P and Q move in opposite directions.","src":null}],"u1c5":[{"t":"m","lv":1,"q":"Demand and supply both increase. What do we know for sure?","o":["Quantity rises","Price rises","Price falls","Both price and quantity rise"],"ex":"Both shifts push Q up; their effects on P go in opposite directions.","src":null},{"t":"m","lv":2,"q":"The price of coffee has risen while the quantity consumed is unchanged. Which shocks?","o":["Supply fell and demand rose","Supply rose and demand rose","Supply fell and demand fell","Only demand rose"],"ex":"Both push the price up; their effects on quantity cancel.","src":"1st partial A"},{"t":"m","lv":3,"q":"Consumption of apples has risen while the price is unchanged. Which shocks?","o":["Supply rose and demand rose","Supply fell and demand rose","Supply rose and demand fell","Only supply rose"],"ex":"Both raise quantity; their price effects cancel.","src":"1st partial B"},{"t":"n","lv":4,"q":"Demand Q = 100 − P, supply Q = P. Demand becomes Q = 120 − P and supply becomes Q = P − 10. New price?","a":65.0,"tol":0.65,"ex":"120 − P = P − 10 → P = 65 (was 50). Q = 55 (was 50).","src":null},{"t":"m","lv":5,"q":"Demand falls and supply rises at the same time, by unknown amounts. Which statement is always right?","o":["The price falls; the change in quantity is ambiguous","The quantity falls; the price is ambiguous","Both fall","Nothing can be said"],"ex":"Demand ↓ pushes P and Q down; supply ↑ pushes P down and Q up. So P falls for sure, Q depends on sizes.","src":null}],"u1c6":[{"t":"m","lv":1,"q":"Partial equilibrium analysis…","o":["studies one market, taking other prices as given","studies all markets at once","ignores the demand side","assumes there is only one firm"],"ex":"This is Marshall's approach, used in the course.","src":null},{"t":"m","lv":2,"q":"The first welfare theorem says that…","o":["every competitive equilibrium is efficient","every efficient allocation is fair","monopolies are efficient","governments must set prices"],"ex":"Walras / Arrow–Debreu result.","src":null},{"t":"m","lv":3,"q":"The second welfare theorem says that…","o":["any efficient allocation can be reached as a competitive equilibrium with a suitable initial distribution","competition always leads to equality","every equilibrium is fair","markets cannot be efficient"],"ex":"Efficiency and distribution can be separated: redistribute endowments, then let markets work.","src":null},{"t":"m","lv":4,"q":"Why might partial equilibrium miss something when we study a big tax on energy?","o":["Energy prices affect many other markets and incomes, which feed back on energy demand","Because energy has no demand curve","Because taxes never change prices","Because partial equilibrium ignores supply"],"ex":"Partial analysis holds other prices fixed; big shocks to central markets move many prices.","src":null},{"t":"m","lv":5,"q":"In a competitive market, which force brings the price back to equilibrium after a shock?","o":["Rationed sellers cut prices (excess supply) and rationed buyers bid prices up (excess demand)","A central planner sets the price","Firms coordinate output","Consumers' utility functions change"],"ex":"Smith's invisible hand: rationing on the long side moves the price.","src":null}],"u1c7":[{"t":"m","lv":1,"q":"Marco would pay at most 10, 8, 5, 3 for units 1–4. The price is 6. How many units does he buy?","o":["2","1","3","4"],"ex":"He buys units whose value ≥ price: 10 and 8.","src":"PS1"},{"t":"n","lv":2,"q":"Marco values units at 10, 8, 5, 3; price 6. His consumer surplus?","a":6.0,"tol":0.06,"ex":"(10 − 6) + (8 − 6) = 6.","src":"PS1"},{"t":"n","lv":3,"q":"Buyers: 10, 8, 6, 4, 2. Sellers: 1, 3, 5, 7, 9. Total surplus in equilibrium?","a":15.0,"tol":0.15,"ex":"Price between 5 and 6: 3 trades. TS = (10+8+6) − (1+3+5) = 15.","src":null},{"t":"n","lv":4,"q":"Demand Q = 1200 − 300P, supply Q = 300P. A shock moves demand to Q = 1500 − 300P. Increase in the equilibrium price?","a":0.5,"tol":0.01,"ex":"Old P = 2; new 1500 = 600P → P = 2.5. Increase = 0.5.","src":null},{"t":"m","lv":5,"q":"The price of a good falls and the quantity is unchanged. Which combination explains it?","o":["Demand fell and supply rose","Demand rose and supply rose","Demand fell and supply fell","Only supply rose"],"ex":"Both push P down; their quantity effects (−, +) cancel.","src":null}],"u2c1":[{"t":"m","lv":1,"q":"An indifference curve shows…","o":["bundles the consumer likes equally","bundles with the same cost","the bundles the consumer can afford","how income changes with prices"],"ex":"All bundles on one curve give the same satisfaction.","src":null},{"t":"m","lv":2,"q":"With nonsatiation and convexity, indifference curves are…","o":["decreasing and convex, and they never cross","increasing and concave","vertical lines","allowed to cross"],"ex":"Course assumptions: thin, decreasing, convex, non-crossing.","src":null},{"t":"m","lv":3,"q":"Laura is indifferent between (40,10) and (10,40). Compared with both, (30,30) is…","o":["strictly preferred","equally good","worse","impossible to rank"],"ex":"Convexity: (25,25) is at least as good; (30,30) has more of both than (25,25) → better.","src":"PS1"},{"t":"m","lv":4,"q":"Why can two indifference curves never cross (with nonsatiation)?","o":["A crossing point would be indifferent to two bundles where one has more of both goods","Because prices are positive","Because income is limited","Because utility is cardinal"],"ex":"If curves crossed, transitivity would make a bundle with more of both equal to one with less — contradicting nonsatiation.","src":null},{"t":"m","lv":5,"q":"A consumer prefers B = (2,8) to A = (8,2). With convex preferences, which bundle is surely preferred to A?","o":["(5,5)","(1,9)","(8,1)","(2,2)"],"ex":"(5,5) is the average of A and B: by convexity it is preferred to A.","src":null}],"u2c2":[{"t":"m","lv":1,"q":"Utility in this course is ordinal. This means…","o":["only the ranking of bundles matters, not the numbers","utility is measured in euros","utility can be compared across people","higher numbers mean twice as happy"],"ex":"U = XY and U = √(XY) represent the same preferences.","src":null},{"t":"m","lv":2,"q":"Which function represents the same preferences as U = XY?","o":["U = (XY)²","U = X + Y","U = X²Y","U = X/Y"],"ex":"Any increasing transformation keeps the ranking.","src":null},{"t":"n","lv":3,"q":"U = (X+1)²(Y+1). What is the utility of the bundle (3, 4)?","a":80.0,"tol":0.8,"ex":"(4)²·5 = 80.","src":null},{"t":"m","lv":4,"q":"In U = (X+σ)^α(Y+σ)^β, what does a larger σ mean?","o":["The goods are easier to substitute (curves closer to straight lines)","Indifference curves never touch the axes","X becomes more important than Y","Preferences are not convex"],"ex":"σ > 0 lets curves touch the axes; higher σ flattens them.","src":null},{"t":"m","lv":5,"q":"U = X^0.6Y^0.4 and V = X^3Y^2. Which is true?","o":["They represent the same preferences","V ranks bundles differently","U is Cobb-Douglas but V is not","V has a corner solution"],"ex":"V = U^5: increasing transformation; only α/β = 1.5 matters.","src":null}],"u2c3":[{"t":"m","lv":1,"q":"The MRS of X for Y measures…","o":["how much Y the consumer gives up for one more unit of X","the price of X","the extra utility from X","how much X costs in euros"],"ex":"MRS = minus the slope of the indifference curve.","src":null},{"t":"n","lv":2,"q":"U = XY at (4, 8). MRS = MU_X/MU_Y = Y/X = ?","a":2.0,"tol":0.02,"ex":"MRS = 8/4 = 2.","src":null},{"t":"n","lv":3,"q":"U = (X+1)²(Y+1) at (5, 6). MRS?","a":2.3333,"tol":0.0233,"ex":"MRS = (α/β)(Y+σ)/(X+σ) = 2·7/6 ≈ 2.33.","src":null},{"t":"n","lv":4,"q":"At Daniele's optimum MU_X = 40, MU_Y = 20 and P_X = 8. What is P_Y?","a":4.0,"tol":0.04,"ex":"MU_X/MU_Y = P_X/P_Y → 2 = 8/P_Y → P_Y = 4.","src":"PS1"},{"t":"m","lv":5,"q":"Adele gives up two apples (X) to get one more orange (Y), at her optimum. Then…","o":["apples cost half as much as oranges","apples cost twice as much as oranges","apples and oranges cost the same","nothing can be said about prices"],"ex":"MRS_XY (Y per unit of X) = 1/2 = P_X/P_Y.","src":"PS1"}],"u2c4":[{"t":"m","lv":1,"q":"The slope of the budget line P_X·X + P_Y·Y = M (Y on the vertical axis) is…","o":["−P_X/P_Y","−P_Y/P_X","M/P_Y","−M/P_X"],"ex":"Y = M/P_Y − (P_X/P_Y)X.","src":null},{"t":"n","lv":2,"q":"M = 120, P_X = 4, P_Y = 6. Vertical intercept of the budget line (max Y)?","a":20.0,"tol":0.2,"ex":"M/P_Y = 20.","src":null},{"t":"m","lv":3,"q":"Income and both prices double. The budget line…","o":["does not move","shifts out","rotates","shifts in"],"ex":"All terms scale by 2: same intercepts and slope.","src":null},{"t":"n","lv":4,"q":"M = 120, P_X = 4, P_Y = 6. P_X falls to 3. By how many units does the maximum X rise?","a":10.0,"tol":0.1,"ex":"Max X: 30 → 40. The line rotates around the Y intercept.","src":null},{"t":"n","lv":5,"q":"A consumer's line has intercepts X = 50 and Y = 20 with M = 200. After a change, intercepts are X = 40 and Y = 25 with the same M. What is the new P_X/P_Y?","a":0.625,"tol":0.01,"ex":"New P_X = 5, P_Y = 8 → ratio 0.625 (before: 4/10 = 0.4).","src":null}],"u2c5":[{"t":"m","lv":1,"q":"At an interior optimum…","o":["MRS = P_X/P_Y and the budget is fully spent","MU_X = MU_Y","X = Y","P_X = P_Y"],"ex":"Tangency + budget line.","src":null},{"t":"m","lv":2,"q":"Serena: MRS = 3, P_X = 200, P_Y = 100. She should…","o":["buy more X and less Y","buy less X and more Y","stay where she is","stop buying X"],"ex":"MRS 3 > price ratio 2: X is worth more to her than it costs.","src":"PS1"},{"t":"n","lv":3,"q":"U = (X+1)(Y+1), M = 10, P_X = 1, P_Y = 12. How many units of X?","a":10.0,"tol":0.1,"ex":"At (10,0): MRS = 1/11 ≈ 0.091 > 1/12 ≈ 0.083 → corner, spend all on X: X = 10.","src":null},{"t":"n","lv":4,"q":"U = (X+10)(Y+10), M = 20, P_Y = 2. Carmen spends all on Y. What is the minimum P_X consistent with this?","a":4.0,"tol":0.04,"ex":"At (0,10): MRS = 20/10 = 2. Corner on Y iff MRS ≤ P_X/P_Y = P_X/2 → P_X ≥ 4.","src":"1st partial A/B"},{"t":"n","lv":5,"q":"U = (X+2)²(Y+2)³, M = 130, P_X = P_Y = 5. Optimal X?","a":10.0,"tol":0.1,"ex":"MRS = 2(Y+2)/(3(X+2)) = 1 and X + Y = 26 → X = 10, Y = 16.","src":"PS1"}],"u2c6":[{"t":"m","lv":1,"q":"With Cobb-Douglas U = X^αY^β the consumer spends on X…","o":["the share α/(α+β) of income","half of income always","the share β/(α+β)","an amount that depends on P_Y"],"ex":"X = [α/(α+β)]·M/P_X.","src":null},{"t":"n","lv":2,"q":"U = X²Y, M = 90, P_X = 3, P_Y = 1. Units of X?","a":20.0,"tol":0.2,"ex":"Share 2/3 → X = (2/3)·90/3 = 20.","src":null},{"t":"n","lv":3,"q":"U = X^0.3Y^0.7, M = 200, P_Y = 7. Units of Y?","a":20.0,"tol":0.2,"ex":"Y = 0.7·200/7 = 20.","src":null},{"t":"n","lv":4,"q":"U = (X+2)²(Y+2)³, M = 130, P_Y = 5. Using X = (αM + ασP_Y − βσP_X)/((α+β)P_X), find X when P_X = 4.","a":12.8,"tol":0.128,"ex":"X = (260 + 20 − 24)/20 = 12.8 (interior since 0 < 12.8 < 130/4).","src":null},{"t":"m","lv":5,"q":"U = XY² (Cobb-Douglas), P_X = 6, P_Y = 1, M = 900. A lump-sum subsidy of 90 is given. Will the family buy at least 60 units of X?","o":["No: X rises only from 50 to 55","Yes: X rises to 60","Yes: X rises to 65","No: X does not change"],"ex":"Share on X = 1/3: X = 300/6 = 50; with M = 990: 330/6 = 55.","src":"PS1"}],"u2c7":[{"t":"m","lv":1,"q":"A good is normal if…","o":["its demand rises when income rises","its demand rises when its price rises","it has no substitutes","its price never changes"],"ex":"Income ↑ → demand shifts right.","src":null},{"t":"m","lv":2,"q":"With Cobb-Douglas utility, X and Y are…","o":["independent goods: P_Y does not affect demand for X","perfect complements","substitutes","inferior goods"],"ex":"X = αM/((α+β)P_X) has no P_Y.","src":null},{"t":"m","lv":3,"q":"Two goods are substitutes if…","o":["a higher price of Y raises demand for X","a higher price of Y lowers demand for X","they are always bought together","income does not affect them"],"ex":"With σ > 0 in the course utility, goods are substitutes.","src":null},{"t":"m","lv":4,"q":"Homogeneous goods (α = β, σ → ∞): what does the consumer buy?","o":["Only the cheaper good","Equal amounts of both","Only the more expensive one","Nothing"],"ex":"They are perfect substitutes.","src":null},{"t":"m","lv":5,"q":"U = (X+2)²(Y+2)³. Demand X = (280 − 6P_X)/(5P_X) at M = 130, P_Y = 5. If P_Y rises to 6, X…","o":["rises: the goods are substitutes","falls: the goods are complements","does not change","becomes zero"],"ex":"X = (2·130 + 2·2·6 − 3·2·P_X)/(5P_X): the term with P_Y is positive.","src":null}],"u2c8":[{"t":"m","lv":1,"q":"Consumer surplus is the area…","o":["under the demand curve and above the price","above the supply curve","under the price line","between supply and demand"],"ex":"Willingness to pay minus what is paid.","src":null},{"t":"m","lv":2,"q":"For a price increase, the compensating variation (CV) is…","o":["the extra income that, at the new prices, restores the old utility","the income cut that, at old prices, gives the new utility","the change in consumer surplus","the tax paid"],"ex":"EV instead uses the old prices.","src":null},{"t":"n","lv":3,"q":"U = XY, M = 360, P_Y = 18; P_X rises from 9 to 36. Using E = 2√(U·P_X·P_Y), find CV.","a":360.0,"tol":3.6,"ex":"Old U = 200. Money to reach 200 at new prices = 720 → CV = 720 − 360 = 360.","src":null},{"t":"n","lv":4,"q":"Same case. Find EV (new U = 50, old prices).","a":180.0,"tol":1.8,"ex":"Money for U = 50 at old prices = 180 → EV = 360 − 180 = 180.","src":null},{"t":"n","lv":5,"q":"Mattia: U = (X+1)(Y+1), M = 154, P_Y = 2, P_X falls from 4 to 2. Compute CV (money that can be taken away at new prices).","a":44.8629,"tol":0.4486,"ex":"Old (19,39), U = 800. At new prices X = Y and (X+1)² = 800 → cost = 4(√800 − 1) ≈ 109.1 → CV ≈ 44.9.","src":"PS1"}],"u2c9":[{"t":"m","lv":1,"q":"Convex preferences imply that the MRS along an indifference curve is…","o":["non-increasing","increasing","constant","always zero"],"ex":"Diminishing MRS.","src":"General exam"},{"t":"n","lv":2,"q":"Bruno: U = XY, M = 20, P_X = 2, P_Y = 1. Optimal X?","a":5.0,"tol":0.05,"ex":"Half of income on each: X = 10/2 = 5.","src":"1st partial"},{"t":"n","lv":3,"q":"Bruno: U = XY, M = 20. Both prices double (P_X = 4, P_Y = 2). Income needed to restore U = 50?","a":40.0,"tol":0.4,"ex":"With income M': X = M'/8, Y = M'/4, U = M'²/32 = 50 → M' = 40.","src":"1st partial"},{"t":"n","lv":4,"q":"U = XY, M = 100, P_X = 5, P_Y = 10. Another city offers P_X = 6, P_Y = 12, M = 144. Utility in the new city?","a":72.0,"tol":0.72,"ex":"X = 72/6 = 12, Y = 72/12 = 6 → U = 72 > 50: move.","src":"General exam"},{"t":"n","lv":5,"q":"Mattia: U = (X+1)(Y+1), M = 154, P_Y = 2, P_X falls from 4 to 2. Compute EV (money given at old prices to reach the new utility).","a":63.4457,"tol":0.6345,"ex":"New U = 1560.25. At old prices Y+1 = 2(X+1), 2(X+1)² = 1560.25 → cost ≈ 217.4 → EV ≈ 63.4.","src":"PS1"}],"u3c1":[{"t":"m","lv":1,"q":"The marginal product of labor is…","o":["the extra output from one more unit of labor","output per worker","the wage","total output divided by capital"],"ex":"MP_L = dQ/dL; AP_L = Q/L.","src":null},{"t":"n","lv":2,"q":"Q = 80√L. Output with L = 25?","a":400.0,"tol":4.0,"ex":"80·√25 = 400.","src":null},{"t":"n","lv":3,"q":"Q = 80√L. Average product of labor at L = 16?","a":20.0,"tol":0.2,"ex":"AP = A/√L = 80/4 = 20.","src":null},{"t":"n","lv":4,"q":"Q = 80√L. Marginal product of labor at L = 16?","a":10.0,"tol":0.1,"ex":"MP = A/(2√L) = 80/8 = 10 (half of AP).","src":null},{"t":"n","lv":5,"q":"Q = 20√L. How many units of labor are needed to produce Q = 100?","a":25.0,"tol":0.25,"ex":"L = Q²/A² = 10000/400 = 25.","src":null}],"u3c2":[{"t":"m","lv":1,"q":"Which cost does NOT change with output?","o":["Fixed cost","Variable cost","Marginal cost","Total cost"],"ex":"FC is the same at every Q.","src":null},{"t":"n","lv":2,"q":"C(Q) = 100 + Q²/100. Average cost at Q = 50?","a":2.5,"tol":0.025,"ex":"AC = 100/50 + 50/100 = 2.5.","src":null},{"t":"n","lv":3,"q":"Q = 80√L, W = 64, FC = 100. Marginal cost at Q = 100?","a":2.0,"tol":0.02,"ex":"MC = 2WQ/A² = 2·64·100/6400 = 2.","src":null},{"t":"n","lv":4,"q":"AC of 10 necklaces is 9. The 11th costs 11 extra. What is the total cost of 11 necklaces?","a":101.0,"tol":1.01,"ex":"C(10) = 90, C(11) = 101.","src":"PS2"},{"t":"n","lv":5,"q":"AC(5) = 10 and AC(6) = 11. Marginal cost of the 6th unit?","a":16.0,"tol":0.16,"ex":"C(6) − C(5) = 66 − 50 = 16.","src":"PS2"}],"u3c3":[{"t":"m","lv":1,"q":"The efficient scale of production is…","o":["the output where average cost is lowest","the output where profit is maximum","the output where MC is lowest","any output with positive profit"],"ex":"At Q_eff, MC = AC.","src":null},{"t":"n","lv":2,"q":"C(Q) = 200 + 2Q². Efficient scale?","a":10.0,"tol":0.1,"ex":"Q_eff = √(FC/c) = √100 = 10.","src":null},{"t":"n","lv":3,"q":"C(Q) = 200 + 2Q². Minimum average cost?","a":40.0,"tol":0.4,"ex":"AC_min = 2√(c·FC) = 2√400 = 40.","src":null},{"t":"n","lv":4,"q":"Q = 25√L, FC = 80, W = 5. Efficient scale?","a":100.0,"tol":1.0,"ex":"C = 80 + Q²/125 → Q_eff = √(80·125) = 100.","src":"PS2"},{"t":"n","lv":5,"q":"Q = A√L, FC = 100, W = 64. Which productivity A gives AC_min = 1.6?","a":100.0,"tol":1.0,"ex":"AC_min = 2√(FC·W)/A → A = 160/1.6 = 100.","src":null}],"u3c4":[{"t":"m","lv":1,"q":"In the short run, the fixed cost is…","o":["sunk: paid anyway, so it does not affect choices","avoidable","always zero","part of marginal cost"],"ex":"In the long run FC can be avoided by shutting down.","src":null},{"t":"m","lv":2,"q":"A price-taking firm maximizes profit in the short run where…","o":["MC = P","AC = P","MC = AC","AVC = 0"],"ex":"MR = P for a price taker.","src":null},{"t":"n","lv":3,"q":"C = 100 + Q²/100, P = 3. Optimal Q?","a":150.0,"tol":1.5,"ex":"MC = Q/50 = 3 → Q = 150.","src":null},{"t":"n","lv":4,"q":"C = 100 + Q²/100, P = 3, Q = 150. Profit?","a":125.0,"tol":1.25,"ex":"R = 450, C = 325 → profit 125.","src":null},{"t":"m","lv":5,"q":"C = 100 + Q²/100 and P = 1.5. What happens in the long run?","o":["The firm shuts down (P < AC_min = 2)","It produces 75 forever","It produces at Q_eff = 100","It raises the price"],"ex":"Long run: produce only if P ≥ AC_min.","src":null}],"u3c5":[{"t":"m","lv":1,"q":"In the short run a firm produces only if…","o":["P ≥ min AVC","P ≥ AC_min","profit > 0","P ≥ FC"],"ex":"FC is sunk.","src":null},{"t":"n","lv":2,"q":"C = 64 + q², P = 6. Short-run quantity?","a":3.0,"tol":0.03,"ex":"MC = 2q = 6 → q = 3.","src":"PS2"},{"t":"n","lv":3,"q":"C = 64 + q², P = 6, q = 3. Profit?","a":-55.0,"tol":0.55,"ex":"18 − 73 = −55, better than −64 from shutting down.","src":"PS2"},{"t":"n","lv":4,"q":"C = 50 + Q², P = 4. Short-run loss?","a":46.0,"tol":0.46,"ex":"Q = 2, R = 8, C = 54 → loss 46 < FC = 50.","src":null},{"t":"m","lv":5,"q":"C = 36 + 4Q + Q². P = 3. Short-run choice?","o":["Shut down: P < min AVC = 4","Produce Q = 1.5","Produce Q = 6","Produce where AC is minimum"],"ex":"AVC = 4 + Q ≥ 4 > 3, so any output loses more than FC.","src":null}],"u3c6":[{"t":"m","lv":1,"q":"The short-run supply curve of a price-taking firm is…","o":["its MC curve (above min AVC)","its AC curve","a horizontal line at AC_min","the demand curve"],"ex":"It does not depend on FC.","src":null},{"t":"n","lv":2,"q":"C = 100 + Q²/100. Short-run supply: Q = ?·P. Find the coefficient.","a":50.0,"tol":0.5,"ex":"MC = Q/50 = P → Q = 50P.","src":null},{"t":"n","lv":3,"q":"P = 20, C = 50 + Q². Producer surplus?","a":100.0,"tol":1.0,"ex":"Q = 10. PS = R − VC = 200 − 100 = 100.","src":"PS2"},{"t":"n","lv":4,"q":"C = 100 + Q²/100, P = 3. Short-run producer surplus?","a":225.0,"tol":2.25,"ex":"Q = 150. PS = 450 − 225 = 225 (triangle ½·150·3).","src":null},{"t":"m","lv":5,"q":"A sunk increase in fixed cost…","o":["does not change short-run supply but lowers profit","shifts supply left","raises the price","raises producer surplus"],"ex":"FC is in neither MC nor AVC.","src":"PS2"}],"u3c7":[{"t":"m","lv":1,"q":"A competitive firm sells q = 50 at P = 18 with AC = 17. Then at q = 50…","o":["MC > AC","MC < AC","MC = AC","MC = 17"],"ex":"At the optimum MC = P = 18 > 17.","src":"PS2"},{"t":"n","lv":2,"q":"Q = 20√L, w = 10. MC at Q = 20?","a":1.0,"tol":0.01,"ex":"Q = 20 → L = 1, MP = 10, MC = 10/10 = 1.","src":"PS2"},{"t":"n","lv":3,"q":"Q = 25√L, FC = 80, W = 5. AC_min?","a":1.6,"tol":0.016,"ex":"C = 80 + Q²/125, Q_eff = 100 → AC = 0.8 + 0.8 = 1.6.","src":"PS2"},{"t":"n","lv":4,"q":"Q = 80√L, W = 64, FC = 100, P = 1.5. Short-run profit?","a":-43.75,"tol":0.4375,"ex":"Q = 75. R = 112.5, C = 156.25 → −43.75.","src":null},{"t":"n","lv":5,"q":"C = 98 + 2Q². In the short run the price is 20. Profit of the firm?","a":-48.0,"tol":0.48,"ex":"MC = 4Q = 20 → Q = 5. Profit = 100 − 148 = −48 (AC_min = 28 > 20: in the long run it exits).","src":null}],"u4c1":[{"t":"m","lv":1,"q":"Market demand is obtained by…","o":["adding individual quantities at each price (horizontal sum)","adding individual prices at each quantity","averaging individual demands","taking the largest demand"],"ex":"Same for short-run market supply.","src":null},{"t":"n","lv":2,"q":"100 identical consumers, each Q = 10 − P. Market quantity at P = 4?","a":600.0,"tol":6.0,"ex":"100·(10 − 4) = 600.","src":null},{"t":"n","lv":3,"q":"20 firms each with supply Q = 50P. Market supply at P = 2.5?","a":2500.0,"tol":25.0,"ex":"1000P = 2500.","src":null},{"t":"n","lv":4,"q":"Demand Q = 5000 − 1000P, 20 firms each supply 50P. Short-run price?","a":2.5,"tol":0.025,"ex":"5000 − 1000P = 1000P → P = 2.5.","src":null},{"t":"n","lv":5,"q":"120 consumers with U = X²Y, M = 150; 15 firms with X = 90√L, FC = 90, W = 81. Short-run price?","a":4.0,"tol":0.04,"ex":"Each consumer X = 100/P → market 12000/P. Firm C = 90 + X²/100, MC = X/50 → supply 50P; 15 firms → 750P. 12000/P = 750P → P = 4.","src":"PS2"}],"u4c2":[{"t":"m","lv":1,"q":"In the long-run competitive equilibrium…","o":["P = AC_min and profit = 0","P = MC = AC = 0","firms earn positive profit","there is only one firm"],"ex":"Entry and exit push profit to zero.","src":null},{"t":"n","lv":2,"q":"C = 200 + 2Q², demand Q = 1000 − 10P. Long-run price?","a":40.0,"tol":0.4,"ex":"P = AC_min = 2√(2·200) = 40.","src":null},{"t":"n","lv":3,"q":"Same market. Number of firms in the long run?","a":60.0,"tol":0.6,"ex":"Q = 600, Q_eff = 10 → 60 firms.","src":null},{"t":"n","lv":4,"q":"Demand Q = 600 − 20P, every firm C = 36 + q². Number of firms in the long run?","a":60.0,"tol":0.6,"ex":"q_eff = 6, P = 12, Q = 360 → 60.","src":"PS2"},{"t":"n","lv":5,"q":"1000 consumers, each q = 16/P; firms C = 50 + 2q². Long-run number of firms?","a":160.0,"tol":1.6,"ex":"q_eff = 5, P = 20, Q = 16000/20 = 800 → 160 firms.","src":"PS2"}],"u4c3":[{"t":"m","lv":1,"q":"Why is the long-run competitive equilibrium efficient?","o":["Quantity, production split and number of firms all maximize total surplus","Because profits are positive","Because prices are low","Because demand is elastic"],"ex":"Each firm produces at minimum AC.","src":null},{"t":"m","lv":2,"q":"In the long-run equilibrium, who gets the total surplus?","o":["Consumers: profits are zero","Firms","The government","Split 50/50"],"ex":"CS = TS.","src":null},{"t":"n","lv":3,"q":"Demand P = 5 − Q/1000, long-run price 2. Consumer surplus?","a":4500.0,"tol":45.0,"ex":"Q = 3000, CS = ½·3000·3 = 4500.","src":null},{"t":"m","lv":4,"q":"In the short run, why do all firms produce the same quantity?","o":["Equal MC across firms minimizes the total cost of producing the market quantity","Because of a law","Because demand is split equally","Because they collude"],"ex":"Equalizing MC is cost-efficient.","src":null},{"t":"n","lv":5,"q":"Mandarins: Q_D = 120 − 4P, Q_S = 2P. Total surplus in equilibrium?","a":600.0,"tol":6.0,"ex":"P = 20, Q = 40. CS = 200, PS = 400 → TS = 600.","src":"PS3"}],"u4c4":[{"t":"m","lv":1,"q":"Demand is elastic when…","o":["|E| > 1","|E| < 1","|E| = 0","the curve is vertical"],"ex":"Quantity reacts more than proportionally.","src":null},{"t":"n","lv":2,"q":"Q = 200 − 4P at P = 30. Elasticity |E|?","a":1.5,"tol":0.015,"ex":"Q = 80, E = −4·30/80 = −1.5 → |E| = 1.5.","src":null},{"t":"n","lv":3,"q":"Supply: P from 5 to 6, Q from 100 to 140. Supply elasticity?","a":2.0,"tol":0.02,"ex":"(40%)/(20%) = 2.","src":"PS3"},{"t":"n","lv":4,"q":"X = 1000 − 50p. At which price is |E| = 1?","a":10.0,"tol":0.1,"ex":"Midpoint: Q = 500 at p = 10.","src":"PS3"},{"t":"n","lv":5,"q":"Apples: at 1.80 Adele buys 6 kg, at 1.90 she buys 5 kg (linear). |E| at P = 1.80?","a":3.0,"tol":0.03,"ex":"dQ/dP = −10 → |E| = 10·1.8/6 = 3 (elastic).","src":"General exam"}],"u4c5":[{"t":"m","lv":1,"q":"If demand is elastic, a price cut…","o":["raises total spending","lowers total spending","leaves spending unchanged","reduces quantity"],"ex":"d(PQ)/dP = Q(1+E) < 0.","src":null},{"t":"m","lv":2,"q":"A firm raises its price and its revenue increases. Demand is…","o":["inelastic","elastic","unit elastic","perfectly elastic"],"ex":"Price up and spending up means quantity fell by a smaller %: |E| < 1.","src":"PS3"},{"t":"n","lv":3,"q":"Demand Q = 10 − P. At which price is spending maximal?","a":5.0,"tol":0.05,"ex":"Midpoint, |E| = 1: P = 5, spending 25.","src":null},{"t":"n","lv":4,"q":"Mario's elasticity for cigarettes is 0. The price rises 5%. By what % does his spending rise?","a":5.0,"tol":0.05,"ex":"Quantity unchanged → spending +5%.","src":"General exam"},{"t":"n","lv":5,"q":"Demand P = 10 − Q. Supply moves from P = 4Q to P = (2/3)Q. By how much does producer surplus change (PS = half of spending)?","a":4.0,"tol":0.04,"ex":"Equilibria (2,8) → (6,4). Spending 16 → 24; PS 8 → 12: +4 (demand elastic at the start).","src":null}],"u4c6":[{"t":"n","lv":1,"q":"Q_eff = 100, demand Q = 5000 − 1000P, 20 firms in the long run. Long-run price?","a":3.0,"tol":0.03,"ex":"Q = 2000 → P = 3.","src":"1st partial A"},{"t":"n","lv":2,"q":"Same market, long-run price 3. Number of firms?","a":20.0,"tol":0.2,"ex":"Q = 2000 → 20 firms.","src":"1st partial B"},{"t":"n","lv":3,"q":"40 firms C = 50 + 2q²; 1000 consumers q = 16/P. Short-run price?","a":40.0,"tol":0.4,"ex":"Supply 40·P/4 = 10P; 16000/P = 10P → P = 40.","src":"PS2"},{"t":"n","lv":4,"q":"Same market, P = 40. Profit of each firm?","a":150.0,"tol":1.5,"ex":"q = 10. Profit = 400 − 250 = 150 → entry.","src":"PS2"},{"t":"n","lv":5,"q":"Mandarins: Q_D = 120 − 4P, supply becomes Q_S = 4P. New consumer surplus?","a":450.0,"tol":4.5,"ex":"P = 15, Q = 60, CS = ½·60·15 = 450.","src":"PS3"}],"u5c1":[{"t":"m","lv":1,"q":"Why is a monopolist's marginal revenue below the price?","o":["To sell one more unit it must lower the price on all units","Because its costs are high","Because of taxes","Because demand is perfectly elastic"],"ex":"MR = P + (dP/dQ)Q: the price effect is negative.","src":null},{"t":"m","lv":2,"q":"With linear demand P = a − bQ, marginal revenue is…","o":["MR = a − 2bQ","MR = a − bQ","MR = a/2","MR = 2a − bQ"],"ex":"Same intercept, twice the slope.","src":null},{"t":"n","lv":3,"q":"P = 120 − 2Q. MR at Q = 20?","a":40.0,"tol":0.4,"ex":"MR = 120 − 4Q = 40.","src":null},{"t":"n","lv":4,"q":"P = 50 and E = −2.5 at that point. Marginal revenue?","a":30.0,"tol":0.3,"ex":"MR = P(1 + 1/E) = 50·0.6 = 30.","src":null},{"t":"n","lv":5,"q":"Demand Q = 120 − P. Up to what quantity can MR be non-negative (the most a monopolist with MC ≥ 0 would produce)?","a":60.0,"tol":0.6,"ex":"MR = 120 − 2Q ≥ 0 → Q ≤ 60 (unit elasticity point).","src":"General exam"}],"u5c2":[{"t":"m","lv":1,"q":"A monopolist chooses output where…","o":["MR = MC","P = MC","P = AC","MR = 0"],"ex":"Then the price is read on the demand curve.","src":null},{"t":"n","lv":2,"q":"P = 5 − Q/1000, MC = 2. Monopoly quantity?","a":1500.0,"tol":15.0,"ex":"MR = 5 − Q/500 = 2 → Q = 1500.","src":null},{"t":"n","lv":3,"q":"P = 120 − 2Q, MC = 20. Monopoly price?","a":70.0,"tol":0.7,"ex":"MR = 120 − 4Q = 20 → Q = 25, P = 70.","src":null},{"t":"n","lv":4,"q":"P = 120 − 2Q, MC = 20. Deadweight loss?","a":625.0,"tol":6.25,"ex":"Competition Q = 50. DWL = ½·(50 − 25)·(70 − 20) = 625.","src":null},{"t":"n","lv":5,"q":"P = 100 − 4q, C = 20q. Profit + DWL?","a":600.0,"tol":6.0,"ex":"q = 10, P = 60, profit 400; competitive q = 20 → DWL = ½·10·40 = 200. Sum 600.","src":"PS3"}],"u5c3":[{"t":"m","lv":1,"q":"The Lerner index (P − MC)/P equals…","o":["−1/E at the monopoly optimum","E","P/MC","1 − E"],"ex":"Markup rule.","src":null},{"t":"n","lv":2,"q":"Optimal price 10, MC = 8. Elasticity E?","a":-5.0,"tol":0.05,"ex":"(10−8)/10 = 0.2 = −1/E → E = −5.","src":"PS3"},{"t":"n","lv":3,"q":"Optimal price 50, E = −2.5. MC?","a":30.0,"tol":0.3,"ex":"(P − MC)/P = 0.4 → MC = 30.","src":null},{"t":"m","lv":4,"q":"A monopolist never operates on the inelastic part of demand (MC > 0) because…","o":["there MR < 0, so cutting output raises revenue and lowers cost","prices are too low","the government forbids it","AC is rising"],"ex":"Moving left raises profit.","src":null},{"t":"n","lv":5,"q":"P = 100 − 4q, MC = 20. Lerner index at the optimum?","a":0.6667,"tol":0.01,"ex":"q = 10, P = 60: (60 − 20)/60 = 2/3 = 1/1.5.","src":"PS3"}],"u5c4":[{"t":"m","lv":1,"q":"With perfect (first-degree) price discrimination…","o":["quantity is the competitive one and the firm takes all surplus","quantity is the monopoly one","consumers get all surplus","the price is uniform"],"ex":"DWL = 0.","src":"General exam"},{"t":"n","lv":2,"q":"Each consumer: Q = 12 − 2P, MC = 2. Optimal fixed fee of a two-part tariff?","a":16.0,"tol":0.16,"ex":"q = 8 at P = 2; CS = ½·8·(6 − 2) = 16.","src":null},{"t":"n","lv":3,"q":"Individual demand Q = 20 − 4P, MC = 3. Price of the optimal bundle?","a":32.0,"tol":0.32,"ex":"8 units; WTP = ½(5 + 3)·8 = 32.","src":"1st partial A"},{"t":"n","lv":4,"q":"ACME: Q = 500 − 20P, MC = 10, perfect discrimination. Profit?","a":2250.0,"tol":22.5,"ex":"Q = 300; area = ½·15·300 = 2250.","src":"PS3"},{"t":"n","lv":5,"q":"Alice values tickets 9, 7, 5, 3, 1; Bruno 6, 4, 2; MC = 1.5. Profit with optimal two-part tariffs?","a":25.5,"tol":0.255,"ex":"Alice buys 4 (fee 18), Bruno 3 (fee 7.5): profit 25.5.","src":null}],"u5c5":[{"t":"m","lv":1,"q":"Second-degree discrimination works by…","o":["offering the same menu to everyone and letting consumers self-select","charging each person their WTP","charging groups different prices","selling below cost"],"ex":"Quantity discounts, bundles.","src":null},{"t":"m","lv":2,"q":"Which is an example of second-degree discrimination?","o":["“3 for 2” offers","student discounts","an auction","a tax"],"ex":"Unit price depends on quantity.","src":null},{"t":"n","lv":3,"q":"Subway: Alice 9, 7, 5, 3, 1; Bruno 6, 4, 2; MC 1.5. Best uniform price profit?","a":14.0,"tol":0.14,"ex":"P = 5: Alice 3, Bruno 1 → 4·3.5 = 14.","src":null},{"t":"n","lv":4,"q":"Menu: 1 ticket for 6, 4 tickets for B. What is the highest B that Alice (9, 7, 5, 3) still prefers to 1 ticket?","a":21.0,"tol":0.21,"ex":"Surplus from 1 ticket: 9 − 6 = 3. She needs ≥ 3 from the bundle: 24 − B ≥ 3 → B ≤ 21.","src":null},{"t":"n","lv":5,"q":"With the menu {1 for 6, 4 for 21}, profit (MC 1.5)?","a":19.5,"tol":0.195,"ex":"Revenue 6 + 21 = 27, 5 tickets → 27 − 7.5 = 19.5.","src":null}],"u5c6":[{"t":"m","lv":1,"q":"Third-degree discrimination charges…","o":["different linear prices to identifiable groups","each unit at the buyer's WTP","a fee plus a unit price","the same price to all"],"ex":"Student fares, youth cards.","src":null},{"t":"n","lv":2,"q":"P_A = 100 − Q_A, P_B = 60 − Q_B, MC = 20. Price in market A?","a":60.0,"tol":0.6,"ex":"100 − 2Q = 20 → Q_A = 40, P_A = 60.","src":"PS3"},{"t":"n","lv":3,"q":"Q_A = 20 − P, Q_B = 12 − P, MC = 2. Total profit with discrimination?","a":106.0,"tol":1.06,"ex":"P_A = 11 (Q 9), P_B = 7 (Q 5): 81 + 25 = 106.","src":null},{"t":"n","lv":4,"q":"P_A = 60 − Q_A, P_B = 40 − Q_B, MC = 20. Profit with one single price?","a":450.0,"tol":4.5,"ex":"Q = 100 − 2P (P ≤ 40). MR = 50 − Q = 20 → Q = 30, P = 35, profit 450.","src":"PS3"},{"t":"m","lv":5,"q":"P_A = 4 − Q_A/5, P_B = 4 − Q_B/10, MC = 2. What does the monopolist do?","o":["Charges the same price 3 in both markets","Charges more in A","Charges more in B","Sells only in A"],"ex":"Same elasticity at every price → no discrimination.","src":"PS3"}],"u5c7":[{"t":"m","lv":1,"q":"A monopolist produces where MR < MC. It should…","o":["reduce output","increase output","do nothing","lower its price"],"ex":"","src":"PS3"},{"t":"n","lv":2,"q":"1000 consumers, each Q = 5 − P; MC = 3. Monopoly profit with a single price?","a":1000.0,"tol":10.0,"ex":"P = 5 − Q/1000, MR = 3 → Q = 1000, P = 4.","src":"1st partial B"},{"t":"n","lv":3,"q":"Same market. Profit with an optimal two-part tariff?","a":2000.0,"tol":20.0,"ex":"Each: q = 2 at P = 3, fee 2 → 1000·2 = 2000.","src":"1st partial B"},{"t":"n","lv":4,"q":"R&D: P = 20 − Q. Investment I cuts MC from 4 to 2. Max I worth paying?","a":17.0,"tol":0.17,"ex":"Profit 64 → 81: invest if I < 17.","src":"PS3"},{"t":"n","lv":5,"q":"GeoPower: each plant AC = 180/q + 0.05q. How many plants for 360 units?","a":6.0,"tol":0.06,"ex":"q_eff = √(180/0.05) = 60 → 6 plants.","src":"PS3"}],"u6c1":[{"t":"m","lv":1,"q":"A strategy is dominated if…","o":["another strategy gives a higher payoff whatever the others do","it gives the lowest payoff in some case","it is never played in equilibrium by others","it is risky"],"ex":"A rational player never uses it.","src":null},{"t":"m","lv":2,"q":"Prisoner's dilemma: (U,L) = (2,2), (U,R) = (0,3), (D,L) = (3,0), (D,R) = (1,1). Outcome?","o":["(Down, Right)","(Up, Left)","(Up, Right)","No outcome"],"ex":"Down and Right are dominant: (1,1), worse for both than (2,2).","src":null},{"t":"m","lv":3,"q":"Up: (5,3) (1,2) (2,1); Middle: (4,4) (3,3) (1,0); Down: (2,0) (0,1) (0,2). Result of iterated elimination?","o":["(Up, Left)","(Middle, Left)","(Middle, Center)","(Down, Right)"],"ex":"Down dominated by Middle; then Left dominates; then Up (5 > 4).","src":"PS4"},{"t":"m","lv":4,"q":"Player 2's payoffs: Up row (2, 3, 4 − k), Down row (2, −1, 2 − 2k) for Left, Center, Right. Right is strictly dominant iff…","o":["k < 0","k < 1","k > 0","never"],"ex":"Need 4 − k > 3 and 2 − 2k > 2 (and > 2 vs Left): k < 0.","src":"PS4"},{"t":"m","lv":5,"q":"Up: L (7,3), R (4,4); Middle: L (2,0), R (5,1); Down: L (6,2), R (0,3). What survives iterated elimination?","o":["(Middle, Right)","(Up, Right)","(Up, Left)","(Down, Right)"],"ex":"Right dominates Left; Up dominates Down; then Middle (5) beats Up (4) against Right.","src":null}],"u6c2":[{"t":"m","lv":1,"q":"A Nash equilibrium is a profile where…","o":["each player plays a best response to the others","everyone gets the highest payoff","no strategy is dominated","players cooperate"],"ex":"No one gains by deviating alone.","src":null},{"t":"m","lv":2,"q":"Two players choose Red or Blue; 1 each if they match, 0 otherwise. Nash equilibria?","o":["Two: (Red,Red) and (Blue,Blue)","None","One","Four"],"ex":"Coordination game.","src":"PS4"},{"t":"m","lv":3,"q":"Entry game: both enter (−2,−2), only one enters (5,0) or (0,5), none (0,0). Nash equilibria?","o":["Two: exactly one firm enters","One: both enter","One: nobody enters","None"],"ex":"","src":"General exam"},{"t":"m","lv":4,"q":"(U,L) = (4,1), (U,R) = (2,3), (D,L) = (3,0), (D,R) = (1,2). Nash equilibrium?","o":["(Up, Right)","(Up, Left)","(Down, Right)","Two equilibria"],"ex":"Up and Right are dominant.","src":null},{"t":"m","lv":5,"q":"Mary (White/Red) and Peter (Fish/Meat): (W,F) = (2,3), (W,M) = (0,1), (R,F) = (1,0), (R,M) = (3,2). Which is true?","o":["No dominant strategies, two Nash equilibria","No Nash equilibrium","White is dominant","One Nash equilibrium (Red, Meat)"],"ex":"(White, Fish) and (Red, Meat).","src":"PS4"}],"u6c3":[{"t":"m","lv":1,"q":"In the Cournot model firms choose…","o":["quantities, simultaneously","prices","quantities, one after the other","qualities"],"ex":"","src":null},{"t":"n","lv":2,"q":"P = 100 − (Q₁+Q₂), MC = 10. Each firm's equilibrium output?","a":30.0,"tol":0.3,"ex":"(a − c)/(3b) = 30.","src":null},{"t":"n","lv":3,"q":"P = 100 − Q, MC = 10. Each firm's profit in Cournot duopoly?","a":900.0,"tol":9.0,"ex":"P = 40 → (40 − 10)·30 = 900.","src":null},{"t":"n","lv":4,"q":"P = 70 − Q, MC = 10. Best response of A when Q_B = 20?","a":20.0,"tol":0.2,"ex":"Q_A = (a−c)/(2b) − Q_B/2 = 30 − 10 = 20.","src":"PS4"},{"t":"n","lv":5,"q":"P = 100 − Q, MC₁ = 10, MC₂ = 25. Firm 1's Cournot output?","a":35.0,"tol":0.35,"ex":"Q₁ = (a − 2c₁ + c₂)/(3b) = 105/3 = 35 (Q₂ = 20).","src":null}],"u6c4":[{"t":"m","lv":1,"q":"Rank total quantity from smallest to largest.","o":["Monopoly < Cournot duopoly < perfect competition","Cournot < monopoly < competition","Competition < Cournot < monopoly","All equal"],"ex":"","src":null},{"t":"n","lv":2,"q":"P = 100 − Q, MC = 10. Cournot with 4 firms: market price?","a":28.0,"tol":0.28,"ex":"(a + nc)/(n + 1) = 140/5 = 28.","src":null},{"t":"n","lv":3,"q":"P = 70 − Q, MC = 10. Cartel profit (joint)?","a":900.0,"tol":9.0,"ex":"Act as monopolist: Q = 30, P = 40 → 900.","src":"PS4"},{"t":"n","lv":4,"q":"P = 70 − Q, MC = 10, n Cournot firms. Each firm's profit with n = 5?","a":100.0,"tol":1.0,"ex":"(a−c)²/((n+1)²b) = 3600/36 = 100.","src":null},{"t":"m","lv":5,"q":"P = 5 − Q/1000, MC = 2. Discrete quantities {0, 400, 1200, 1600}. Outcome of iterated elimination?","o":["(1200, 1200), profit 720 each","(400, 400), profit 880 each","(1600, 1600)","(1200, 400)"],"ex":"0 dominated by 400, then 1600 by 1200, then 400 by 1200.","src":null}],"u6c5":[{"t":"m","lv":1,"q":"Bertrand duopoly, homogeneous goods, equal MC. Equilibrium price?","o":["P = MC","The monopoly price","Above MC","Zero"],"ex":"Any higher price is undercut.","src":null},{"t":"n","lv":2,"q":"Q = 5000 − 1000P, MC = 3, Bertrand duopoly. Quantity per firm?","a":1000.0,"tol":10.0,"ex":"P = 3, Q = 2000, 1000 each, profit 0.","src":"1st partial A"},{"t":"m","lv":3,"q":"Three firms, MC = 4, 4, 6. Bertrand price?","o":["4","just below 6","6","5"],"ex":"A and B undercut each other to 4.","src":"PS4"},{"t":"m","lv":4,"q":"Two firms, MC₁ = 3 and MC₂ = 5. Bertrand outcome?","o":["Firm 1 prices just below 5 and serves the whole market","Both price at 3","Both price at 5 and share","Firm 2 serves the market"],"ex":"Price set by the second-lowest cost.","src":null},{"t":"m","lv":5,"q":"Why is the Bertrand result called a paradox?","o":["Two firms are enough to give the competitive outcome with zero profit","Prices rise with more firms","Firms make losses","There is no equilibrium"],"ex":"","src":null}],"u6c6":[{"t":"n","lv":1,"q":"Bertrand, Q = 6000 − 500P, MC = 3, capacity 1000 each. Price?","a":8.0,"tol":0.08,"ex":"2000 = 6000 − 500P → P = 8.","src":"PS4"},{"t":"n","lv":2,"q":"Q = 5000 − 1000P, MC = 2, capacity 800 each. Profit per firm?","a":1120.0,"tol":11.2,"ex":"P = 3.4; (1.4)·800 = 1120.","src":null},{"t":"n","lv":3,"q":"P = 8 − Q/1000, MC = 2, capacity 1000 each. Profit per firm?","a":4000.0,"tol":40.0,"ex":"P = 6; 4·1000 = 4000.","src":"1st partial B"},{"t":"n","lv":4,"q":"Q₁ = 42 − 6P₁ + 2P₂ (symmetric), MC = 3. Equilibrium price?","a":6.0,"tol":0.06,"ex":"BR: P₁ = 5 + P₂/6 → P = 6, Q = 18, profit 54.","src":"PS4"},{"t":"n","lv":5,"q":"Q₁ = 5000 − 2000P₁ + 1000P₂ (symmetric), MC = 2. Profit per firm?","a":2000.0,"tol":20.0,"ex":"BR: P₁ = (9 + P₂)/4 → P = 3, Q = 2000, profit 2000.","src":null}],"u6c7":[{"t":"n","lv":1,"q":"Q = 5000 − 1000P, MC = 3, capacity 500 each. Profit per firm?","a":500.0,"tol":5.0,"ex":"P = 4 sells 1000; profit 500 each.","src":"1st partial A"},{"t":"n","lv":2,"q":"Cournot, P = 70 − Q, MC = 10. Equilibrium price?","a":30.0,"tol":0.3,"ex":"Each 20, Q = 40, P = 30.","src":"PS4"},{"t":"m","lv":3,"q":"Professor G/NG, student I/NI: (G,I) = (10,5), (G,NI) = (1,7), (NG,I) = (7,10), (NG,NI) = (0,7). Nash equilibrium?","o":["(G, NI)","(G, I)","(NG, I)","(NG, NI)"],"ex":"G dominant; then student plays NI.","src":"PS4"},{"t":"n","lv":4,"q":"P = 100 − Q, MC = 10. How much more total profit does a cartel earn than Cournot duopoly?","a":225.0,"tol":2.25,"ex":"Cartel 2025 vs Cournot 2·900 = 1800: +225.","src":null},{"t":"m","lv":5,"q":"Compared with Bertrand (homogeneous), Cournot gives…","o":["higher price, higher PS, positive DWL","lower price","zero DWL","lower PS"],"ex":"Bertrand: P = MC, DWL 0.","src":"PS4"}],"u7c1":[{"t":"m","lv":1,"q":"With a per-unit tax T, the price paid by buyers and received by sellers satisfy…","o":["P_b = P_s + T","P_s = P_b + T","P_b = P_s","P_b = T·P_s"],"ex":"The tax wedge.","src":null},{"t":"m","lv":2,"q":"Does it matter whether a per-unit tax is legally paid by buyers or by sellers?","o":["No: quantity, P_b and P_s are the same","Yes: buyers always pay more if they pay it","Yes: sellers always pay all of it","Only in the long run"],"ex":"Who legally pays does not matter.","src":null},{"t":"n","lv":3,"q":"Q_d = 1000 − 10P, Q_s = 10P, T = 20. Quantity with the tax?","a":400.0,"tol":4.0,"ex":"1000 − 10(P_s + 20) = 10P_s → P_s = 40, Q = 400.","src":"Past exam"},{"t":"n","lv":4,"q":"Y_d = 10 − p, Y_s = p, t = 2 on producers. Price paid by consumers?","a":6.0,"tol":0.06,"ex":"Y + 2 = 10 − Y → Y = 4, P_D = 6, P_S = 4.","src":"PS5"},{"t":"n","lv":5,"q":"Q_d = 15 − 2p, Q_s = 5p − 2.5, T = 0.7. Price received by sellers?","a":2.3,"tol":0.023,"ex":"15 − 2p_b = 5(p_b − 0.7) − 2.5 → p_b = 3, p_s = 2.3.","src":null}],"u7c2":[{"t":"m","lv":1,"q":"Which side bears more of a per-unit tax?","o":["The less elastic side","The more elastic side","Always buyers","Always sellers"],"ex":"","src":null},{"t":"m","lv":2,"q":"A tax on consumers, perfectly inelastic supply. What happens?","o":["The price paid by consumers does not change: firms bear it all","Consumers bear it all","Quantity falls","The tax is shared 50/50"],"ex":"","src":"General exam"},{"t":"n","lv":3,"q":"Q_d = 24 − 2P, Q_s = 2P, T = 4. How much does the consumer price rise?","a":2.0,"tol":0.02,"ex":"P: 6 → P_b = 8, P_s = 4: +2 and −2.","src":"PS5"},{"t":"n","lv":4,"q":"T = 4 raises P_b by 1. What share of the tax do sellers pay (in %)?","a":75.0,"tol":0.75,"ex":"P_s falls by 3: 3/4 = 75%.","src":null},{"t":"m","lv":5,"q":"E_S = 2 and E_D = −0.5 at the equilibrium. Who pays more of the tax?","o":["Buyers: demand is less elastic","Sellers","Equal shares","Neither"],"ex":"|E_D| < E_S.","src":null}],"u7c3":[{"t":"m","lv":1,"q":"The DWL of a tax is…","o":["the loss in CS + PS minus the tax revenue","the tax revenue","the loss in CS","zero if demand is linear"],"ex":"","src":null},{"t":"n","lv":2,"q":"Q_0 = 500, Q_T = 400, T = 20. DWL (linear curves)?","a":1000.0,"tol":10.0,"ex":"½·100·20 = 1000.","src":"Past exam"},{"t":"n","lv":3,"q":"Y_d = 10 − p, Y_s = p, t = 2. DWL?","a":1.0,"tol":0.01,"ex":"Y: 5 → 4. ½·1·2 = 1.","src":"PS5"},{"t":"n","lv":4,"q":"Q_d = 15 − 2p, Q_s = 5p − 2.5, T = 0.7. DWL?","a":0.35,"tol":0.01,"ex":"Q: 10 → 9. ½·1·0.7 = 0.35.","src":null},{"t":"n","lv":5,"q":"Q_d = 1000 − 10P, Q_s = 10P. T = 40 instead of 20. DWL?","a":4000.0,"tol":40.0,"ex":"1000 − 10(P_s+40) = 10P_s → P_s = 30, Q = 300. DWL = ½·200·40 = 4000 (4× the T = 20 case).","src":null}],"u7c4":[{"t":"m","lv":1,"q":"A per-unit subsidy in an efficient market…","o":["creates a DWL: it costs more than it adds to CS + PS","raises total surplus","has no effect","lowers quantity"],"ex":"Overproduction.","src":null},{"t":"n","lv":2,"q":"Q_D = 28 − p, Q_S = (p − 4)/3. Equilibrium quantity without subsidy?","a":6.0,"tol":0.06,"ex":"28 − p = (p − 4)/3 → p = 22, Q = 6.","src":"PS5"},{"t":"n","lv":3,"q":"Same market, subsidy s = 4. New quantity?","a":7.0,"tol":0.07,"ex":"Supply with subsidy p = 3Q: 3Q = 28 − Q → Q = 7.","src":"PS5"},{"t":"n","lv":4,"q":"Same market, s = 4. Government cost?","a":28.0,"tol":0.28,"ex":"4·7 = 28.","src":"PS5"},{"t":"n","lv":5,"q":"Same market, s = 4. DWL?","a":2.0,"tol":0.02,"ex":"TS before 72; after CS 24.5 + PS 73.5 − 28 = 70 → DWL 2.","src":"PS5"}],"u7c5":[{"t":"m","lv":1,"q":"A price ceiling is binding when…","o":["it is below the equilibrium price","it is above the equilibrium price","demand is elastic","there is a tax"],"ex":"","src":null},{"t":"m","lv":2,"q":"Rents: Q_D = 120 − 3P, Q_S = 30 + 2P, ceiling 15. Result?","o":["Excess demand of 15, 60 units traded","Excess supply of 15","No effect","75 units traded"],"ex":"P* = 18 > 15.","src":"PS5"},{"t":"n","lv":3,"q":"Q = 100 − 2P, Q_s = 2P, floor 32. Excess supply?","a":28.0,"tol":0.28,"ex":"Q_D = 36, Q_S = 64 → 28.","src":"PS5"},{"t":"n","lv":4,"q":"Same market, floor 32, efficient rationing. DWL?","a":98.0,"tol":0.98,"ex":"TS 1250 → CS 324 + PS 828 = 1152. DWL 98.","src":"PS5"},{"t":"n","lv":5,"q":"Same market, ceiling 20. DWL?","a":50.0,"tol":0.5,"ex":"Q_S = 40. CS = 800, PS = 400 → DWL 50.","src":"PS5"}],"u7c6":[{"t":"m","lv":1,"q":"A price cap below the monopoly price but above MC…","o":["can raise output and reduce DWL","always reduces output","has no effect","creates excess supply"],"ex":"MR becomes flat at P_max.","src":null},{"t":"n","lv":2,"q":"P = 100 − Q, MC = 20. Monopoly quantity?","a":40.0,"tol":0.4,"ex":"MR = 100 − 2Q = 20 → Q = 40, P = 60.","src":null},{"t":"n","lv":3,"q":"Same, cap P_max = 40. Quantity sold?","a":60.0,"tol":0.6,"ex":"Up to Q = 60 MR = 40 > 20 → produce 60.","src":null},{"t":"n","lv":4,"q":"Same, cap 40. DWL? (competitive Q = 80)","a":200.0,"tol":2.0,"ex":"½·(80 − 60)·(40 − 20) = 200 (was 800).","src":null},{"t":"n","lv":5,"q":"Same market. Which cap eliminates the DWL?","a":20.0,"tol":0.2,"ex":"P_max = MC = 20 → Q = 80.","src":null}],"u7c7":[{"t":"m","lv":1,"q":"An import tariff in a small open economy…","o":["raises domestic price, production and PS; lowers consumption and CS","lowers domestic price","raises imports","raises world prices"],"ex":"","src":null},{"t":"n","lv":2,"q":"P_W = 10, Q_D = 200 − 5P, Q_S = 20 + 3P. Imports at free trade?","a":100.0,"tol":1.0,"ex":"150 − 50 = 100.","src":"PS5"},{"t":"n","lv":3,"q":"Same, tariff 4. Tariff revenue?","a":272.0,"tol":2.72,"ex":"P = 14: 130 − 62 = 68 imports → 272.","src":"PS5"},{"t":"n","lv":4,"q":"Q_D = 120 − 2P, Q_S = 2P, P_W = 10. Tariff that halves imports?","a":10.0,"tol":0.1,"ex":"M = 120 − 4P = 40 → P = 20 → T = 10.","src":"PS5"},{"t":"n","lv":5,"q":"Same market. Prohibitive tariff?","a":20.0,"tol":0.2,"ex":"Autarky price 30 → T = 20.","src":"PS5"}],"u7c8":[{"t":"n","lv":1,"q":"Q_d = 1000 − 10P, Q_s = 10P, T = 20. Tax revenue?","a":8000.0,"tol":80.0,"ex":"Q = 400 → 8000.","src":"Past exam"},{"t":"n","lv":2,"q":"Same. Change in CS?","a":-4500.0,"tol":45.0,"ex":"12500 → 8000: −4500.","src":"Past exam"},{"t":"n","lv":3,"q":"Q = 100 − 2P, Q_s = 2P, floor 32. Producer surplus (efficient rationing)?","a":828.0,"tol":8.28,"ex":"(32−18)·36 + ½·18·36 = 828.","src":"PS5"},{"t":"n","lv":4,"q":"Q_D = 28 − p, Q_S = (p − 4)/3, s = 4. Consumer surplus with subsidy?","a":24.5,"tol":0.245,"ex":"P_D = 21 → ½·7·(28 − 21) = 24.5.","src":"PS5"},{"t":"n","lv":5,"q":"Q_D = 120 − 2P, Q_S = 2P, P_W = 10, T = 10. Total DWL?","a":200.0,"tol":2.0,"ex":"Two triangles ½·10·20 = 100 each → 200.","src":"PS5"}],"u8c1":[{"t":"m","lv":1,"q":"Marginal social cost is…","o":["MPC + MEC","MPC − MEC","MPB + MEC","only MEC"],"ex":"","src":null},{"t":"m","lv":2,"q":"The social optimum is where…","o":["MSB = MSC","MPB = MPC","MSB = MPC","MEC = 0"],"ex":"","src":null},{"t":"n","lv":3,"q":"Gasoline Q = 15 − P, supply Q = 2P, MEC = 3. Market quantity?","a":10.0,"tol":0.1,"ex":"15 − P = 2P → P = 5, Q = 10.","src":"PS5"},{"t":"n","lv":4,"q":"Same. Socially optimal quantity?","a":8.0,"tol":0.08,"ex":"MSC = Q/2 + 3 = 15 − Q → Q = 8.","src":"PS5"},{"t":"n","lv":5,"q":"Demand P = 12 − Q/100, supply P = Q/200, MEB = 8 − Q/200. Socially optimal Q?","a":1000.0,"tol":10.0,"ex":"MSB = 20 − 3Q/200 = Q/200 → Q = 1000.","src":null}],"u8c2":[{"t":"m","lv":1,"q":"With a negative production externality, the market…","o":["produces too much","produces too little","is efficient","produces nothing"],"ex":"","src":"Mock"},{"t":"n","lv":2,"q":"Plastic bags: P = 7.5 − Q/200, MPC = Q/100, MEC = 3. Market Q?","a":500.0,"tol":5.0,"ex":"7.5 − Q/200 = Q/100 → Q = 500.","src":"Past exam"},{"t":"n","lv":3,"q":"Same. Optimal Q?","a":300.0,"tol":3.0,"ex":"7.5 − Q/200 = Q/100 + 3 → Q = 300.","src":"Past exam"},{"t":"n","lv":4,"q":"Same. DWL?","a":300.0,"tol":3.0,"ex":"½·(500 − 300)·(8 − 5) = 300.","src":"Past exam"},{"t":"n","lv":5,"q":"Same. Total surplus at the market equilibrium?","a":375.0,"tol":3.75,"ex":"CS 625 + PS 1250 − EC 1500 = 375.","src":"Past exam"}],"u8c3":[{"t":"m","lv":1,"q":"With a positive externality, monopoly compared with competition is…","o":["worse: quantity is even lower","better","the same","always efficient"],"ex":"","src":null},{"t":"m","lv":2,"q":"With a negative externality, monopoly can be better than competition because…","o":["its lower output may be closer to Q_SO","it has lower costs","it pays taxes","it never pollutes"],"ex":"","src":null},{"t":"n","lv":3,"q":"MonoPlast: Q = 800 − 200P, MC = 2. Monopoly quantity?","a":200.0,"tol":2.0,"ex":"P = 4 − Q/200, MR = 4 − Q/100 = 2 → Q = 200.","src":"General exam"},{"t":"n","lv":4,"q":"Same, EC(Q) = Q (MEC = 1). Socially optimal Q?","a":200.0,"tol":2.0,"ex":"MSC = 3 = 4 − Q/200 → Q = 200: the monopoly is efficient.","src":"General exam"},{"t":"m","lv":5,"q":"MonoPlast is efficient. A rival enters and they compete à la Cournot. Total surplus…","o":["falls: output rises above 200","rises","is unchanged","becomes zero"],"ex":"Cournot output > monopoly output = Q_SO.","src":"General exam"}],"u8c4":[{"t":"m","lv":1,"q":"Coase theorem: with clear property rights and zero transaction costs…","o":["bargaining reaches the efficient outcome whoever has the right","the polluter must stop","the government must tax","nothing changes"],"ex":"","src":"PS5"},{"t":"m","lv":2,"q":"What changes with who holds the right?","o":["Only the distribution of surplus","The efficient quantity","Nothing","Total surplus"],"ex":"","src":null},{"t":"m","lv":3,"q":"Which is a real example of a Coasian deal?","o":["Almond growers paying beekeepers for pollination","A carbon tax","A ban on plastic","A speed limit"],"ex":"","src":null},{"t":"m","lv":4,"q":"Why does Coase often fail in practice?","o":["Many parties, unclear damages, and costly bargaining","Because rights are always clear","Because pollution is zero","Because markets are efficient"],"ex":"","src":null},{"t":"m","lv":5,"q":"A factory gains 100 from polluting; neighbours lose 60. Neighbours own the right to clean air. Coasian outcome?","o":["The factory pays them between 60 and 100 and pollutes","No pollution","Neighbours pay the factory","The court sets a tax"],"ex":"Efficient to pollute (100 > 60).","src":null}],"u8c5":[{"t":"m","lv":1,"q":"The EU ETS is an example of…","o":["creating a market (cap and trade)","a Pigouvian subsidy","a liability rule","a public good"],"ex":"","src":null},{"t":"m","lv":2,"q":"A quantity control that imposes Q_SO needs…","o":["a lot of information and enforcement","no information","a market","a subsidy"],"ex":"","src":null},{"t":"m","lv":3,"q":"Advantage of a Pigouvian tax over a quantity control?","o":["It raises revenue","It needs no information","It is always fair","It sets Q = 0"],"ex":"","src":null},{"t":"m","lv":4,"q":"Under a liability rule the polluter…","o":["compensates victims, so its MC becomes MSC","pays nothing","receives a subsidy","must close"],"ex":"","src":null},{"t":"m","lv":5,"q":"A drawback of liability rules is…","o":["courts must measure damages and residents may stop avoiding harm","they raise prices to zero","they always overshoot","they need tradable permits"],"ex":"","src":null}],"u8c6":[{"t":"m","lv":1,"q":"The optimal Pigouvian tax equals…","o":["MEC at the social optimum","MPC at the market equilibrium","the market price","total external cost"],"ex":"","src":null},{"t":"n","lv":2,"q":"Steel: C = q² + 50q, P = 150, MEC = 20. Optimal tax?","a":20.0,"tol":0.2,"ex":"t = MEC = 20.","src":"PS5"},{"t":"n","lv":3,"q":"Same. Quantity with the tax?","a":40.0,"tol":0.4,"ex":"2q + 70 = 150 → q = 40.","src":"PS5"},{"t":"n","lv":4,"q":"Same. Profit after tax?","a":1600.0,"tol":16.0,"ex":"6000 − 1600 − 2000 − 800 = 1600.","src":"PS5"},{"t":"n","lv":5,"q":"Vaccines: P = 12 − Q/100, supply P = Q/200, MEB = 8 − Q/200. Optimal subsidy per unit?","a":3.0,"tol":0.03,"ex":"Q_SO = 1000 → s* = MEB(1000) = 3.","src":null}],"u8c7":[{"t":"m","lv":1,"q":"A public good is…","o":["non-rival and non-excludable","rival and excludable","non-rival and excludable","rival and non-excludable"],"ex":"","src":null},{"t":"m","lv":2,"q":"Fish stocks are…","o":["a common resource","a public good","a club good","a private good"],"ex":"Rival, non-excludable.","src":null},{"t":"m","lv":3,"q":"Spotify is…","o":["a club good","a public good","a common resource","a private good"],"ex":"Non-rival, excludable.","src":null},{"t":"n","lv":4,"q":"50 households value cleaning at 15 each; cost 400. Total benefit?","a":750.0,"tol":7.5,"ex":"50·15 = 750 > 400: efficient to clean.","src":"PS5"},{"t":"m","lv":5,"q":"Same case with voluntary funding. Outcome?","o":["No one contributes: each pays 400 for a benefit of 15","Everyone contributes 8","Half contribute","The park is cleaned twice"],"ex":"Free riding.","src":"PS5"}],"u8c8":[{"t":"n","lv":1,"q":"P = 15, C = Q²/2, EC = 5Q. Efficient output?","a":10.0,"tol":0.1,"ex":"MSC = Q + 5 = 15.","src":"PS5"},{"t":"n","lv":2,"q":"Steel C = q² + 50q, P = 150. Profit without tax?","a":2500.0,"tol":25.0,"ex":"q = 50 → 2500.","src":"PS5"},{"t":"n","lv":3,"q":"Drug producer P = 12, C = 0.5Q², EC = 2Q. TS at market equilibrium?","a":48.0,"tol":0.48,"ex":"Q = 12. PS 72 − EC 24 = 48.","src":null},{"t":"n","lv":4,"q":"Same. DWL?","a":2.0,"tol":0.02,"ex":"Optimum Q = 10: TS = 100 − 50 = 50 → DWL 2.","src":null},{"t":"n","lv":5,"q":"Plastic bags: TS at the social optimum Q = 300 (P = 7.5 − Q/200, MSC = Q/100 + 3)?","a":675.0,"tol":6.75,"ex":"½·4.5·300 = 675.","src":"Past exam"}],"u9c1":[{"t":"m","lv":1,"q":"The price of one hour of leisure is…","o":["the wage W","zero","the price of consumption","non-labor income"],"ex":"Opportunity cost of not working.","src":null},{"t":"m","lv":2,"q":"The time constraint is…","o":["N + L = T","N = L","L = W·T","N + C = T"],"ex":"","src":null},{"t":"n","lv":3,"q":"U = N^0.5C^0.5, W = 5, P = 1, T = 16, M₀ = 10. Optimal leisure N?","a":9.0,"tol":0.09,"ex":"C = 5N; C + 5N = 90 → N = 9.","src":null},{"t":"n","lv":4,"q":"Same. Hours of work?","a":7.0,"tol":0.07,"ex":"L = T − N = 7.","src":null},{"t":"n","lv":5,"q":"Milly: T = 120, W = 5, P = 1, M₀ = 300, U = NC. Consumption C?","a":450.0,"tol":4.5,"ex":"C = 5N, C + 5N = 900 → N = 90, C = 450.","src":"PS6"}],"u9c2":[{"t":"m","lv":1,"q":"The reservation wage is…","o":["the lowest wage at which the person works","the minimum wage","the market wage","the wage that maximizes income"],"ex":"","src":null},{"t":"n","lv":2,"q":"T = 24, M₀ = 72, P = 3, U = N²C. Reservation wage?","a":6.0,"tol":0.06,"ex":"W₀ = (a/b)·M₀/T = 2·72/24 = 6.","src":"PS6"},{"t":"n","lv":3,"q":"Milly: U = NC, M₀ = 300, T = 120. Reservation wage?","a":2.5,"tol":0.025,"ex":"W₀ = 300/120 = 2.5.","src":"PS6"},{"t":"m","lv":4,"q":"With U = N^αC^β, the reservation wage is higher…","o":["the higher the non-labor income M₀","the higher P_C","the higher T","the lower α"],"ex":"","src":"PS6"},{"t":"n","lv":5,"q":"U = N^0.5C^0.5, T = 16, M₀ = 10. Labor supply at W = 0.5?","a":0.0,"tol":0.01,"ex":"W₀ = 10/16 = 0.625 > 0.5 → corner: L = 0.","src":null}],"u9c3":[{"t":"m","lv":1,"q":"A higher wage has a substitution effect that…","o":["reduces leisure (leisure is dearer)","raises leisure","has no effect","reduces consumption"],"ex":"","src":null},{"t":"m","lv":2,"q":"A non-worker can start working after…","o":["a large enough wage rise","a wage cut","a rise in M₀","a rise in P_C"],"ex":"Extensive margin.","src":null},{"t":"n","lv":3,"q":"Mary: T = 12, W = 4, P = 2, U = N^½C^½, M₀ = 0. Leisure?","a":6.0,"tol":0.06,"ex":"N = T/2 = 6.","src":"Past exam"},{"t":"n","lv":4,"q":"Same, W falls to 2. Leisure?","a":6.0,"tol":0.06,"ex":"With M₀ = 0, N = (a/(a+b))·T: does not depend on W.","src":"Past exam"},{"t":"m","lv":5,"q":"If labor supply slopes upward, after a wage rise consumption…","o":["rises","falls","could fall","does not change"],"ex":"W↑ and L↑ → WL↑.","src":"PS6"}],"u9c4":[{"t":"m","lv":1,"q":"A competitive firm hires labor until…","o":["W = P·MP_L","W = MP_L","P = MC = W","MP_L = AP_L"],"ex":"","src":null},{"t":"n","lv":2,"q":"Q = 80√L, P = 2.5. Labor demand at W = 10?","a":100.0,"tol":1.0,"ex":"L = 10000/W² = 100.","src":null},{"t":"n","lv":3,"q":"Q = 6√L, P = 3. Labor demand at W = 3?","a":9.0,"tol":0.09,"ex":"L = 81/W² = 9.","src":"PS6"},{"t":"n","lv":4,"q":"Q = 20√L, P = 2. Labor demand at W = 4?","a":25.0,"tol":0.25,"ex":"L = (PA/(2W))² = 25.","src":null},{"t":"n","lv":5,"q":"100 firms each Q = 20√L, P = 2. Market labor demand at W = 10?","a":400.0,"tol":4.0,"ex":"Each (40/20)² = 4 → 400.","src":null}],"u9c5":[{"t":"m","lv":1,"q":"A binding minimum wage in a competitive labor market…","o":["lowers employment and creates involuntary unemployment","raises employment","has no effect","lowers the wage"],"ex":"","src":"PS6"},{"t":"n","lv":2,"q":"Labor demand L = 200 − W, supply L = W. Equilibrium wage?","a":100.0,"tol":1.0,"ex":"","src":null},{"t":"n","lv":3,"q":"Same market, minimum wage 120. Employment?","a":80.0,"tol":0.8,"ex":"Demand at 120 = 80.","src":null},{"t":"n","lv":4,"q":"Same, minimum wage 120. Involuntary unemployment?","a":40.0,"tol":0.4,"ex":"Supply 120 − demand 80 = 40.","src":null},{"t":"n","lv":5,"q":"Milly market: supply 600 − 1500/W, demand 40000/W². Equilibrium wage?","a":9.5101,"tol":0.0951,"ex":"600W² − 1500W − 40000 = 0 → W ≈ 9.51.","src":"PS6"}],"u9c6":[{"t":"m","lv":1,"q":"A monopsonist hires where…","o":["MLC = MLR","W = MLR","MLC = W","L supply = L demand"],"ex":"","src":null},{"t":"n","lv":2,"q":"Supply W = 20 + L/100, MLR = 80 − L/100. Monopsony employment?","a":2000.0,"tol":20.0,"ex":"MLC = 20 + L/50 = 80 − L/100 → L = 2000.","src":null},{"t":"n","lv":3,"q":"Same. Monopsony wage?","a":40.0,"tol":0.4,"ex":"W = 20 + 20 = 40.","src":null},{"t":"n","lv":4,"q":"MLR = 170 − L/50, W = 80 + L/100. Monopsony employment?","a":2250.0,"tol":22.5,"ex":"MLC = 80 + L/50 → 170 − L/50 = 80 + L/50 → L = 2250.","src":"PS6"},{"t":"n","lv":5,"q":"Same, minimum wage 105. Employment?","a":2500.0,"tol":25.0,"ex":"Between W_M = 102.5 and W* = 110: L = L_S(105) = 2500.","src":"PS6"}],"u9c7":[{"t":"n","lv":1,"q":"Monopsony W = 20 + L/100, MLR = 80 − L/100. Markdown (MLR − W)/MLR?","a":0.3333,"tol":0.01,"ex":"(60 − 40)/60 = 1/3.","src":null},{"t":"n","lv":2,"q":"Same. Competitive employment?","a":3000.0,"tol":30.0,"ex":"80 − L/100 = 20 + L/100.","src":null},{"t":"n","lv":3,"q":"Same, W_min = 66. Employment?","a":1400.0,"tol":14.0,"ex":"Above W* = 50: L = demand: 80 − L/100 = 66 → 1400.","src":null},{"t":"n","lv":4,"q":"Milly: labor supply function L(W) = 60 − 150/W. Hours at W = 10?","a":45.0,"tol":0.45,"ex":"45.","src":null},{"t":"m","lv":5,"q":"Card and Krueger (1994) found no fall in fast-food jobs after a minimum-wage rise. This is consistent with…","o":["monopsony","perfect competition","perfectly elastic demand","a price ceiling"],"ex":"","src":null}],"u10c1":[{"t":"m","lv":1,"q":"Present value of (X₀, X₁) is…","o":["X₀ + X₁/(1+R)","(1+R)X₀ + X₁","X₀ + X₁","X₀(1+R)"],"ex":"","src":null},{"t":"n","lv":2,"q":"R = 0.10. FV of (700; 1210)?","a":1980.0,"tol":19.8,"ex":"","src":null},{"t":"n","lv":3,"q":"R = 0.10. PV of (600; 1310)?","a":1790.9091,"tol":17.9091,"ex":"","src":null},{"t":"n","lv":4,"q":"D = 1000 borrowed at 5% for 3 years. Debt after 3 years?","a":1157.625,"tol":11.5763,"ex":"1000·1.05³.","src":null},{"t":"n","lv":5,"q":"Giulia: 1200 today, 1500 next period, R = 10%. Maximum future consumption?","a":2820.0,"tol":28.2,"ex":"","src":"General exam"}],"u10c2":[{"t":"m","lv":1,"q":"The IBC always passes through…","o":["the endowment (M₀/P₀, M₁/P₁)","the origin","the optimum","(PV, FV)"],"ex":"","src":null},{"t":"n","lv":2,"q":"Brian: M₀ = 380, M₁ = 220, R = 10%, P = 1. Maximum C₁?","a":638.0,"tol":6.38,"ex":"FV = 638.","src":null},{"t":"n","lv":3,"q":"Same. Maximum C₀?","a":580.0,"tol":5.8,"ex":"PV = 580.","src":null},{"t":"n","lv":4,"q":"M₀ = 1500, M₁ = 1800, R = 0.2. Slope of the IBC (absolute)?","a":1.2,"tol":0.012,"ex":"","src":null},{"t":"n","lv":5,"q":"P₀ = 1, P₁ = 1.1, R = 0.21. Slope of the IBC (absolute)?","a":1.1,"tol":0.011,"ex":"(1+R)P₀/P₁ = 1.1.","src":null}],"u10c3":[{"t":"m","lv":1,"q":"At the endowment MRS < (1+R)P₀/P₁. The person…","o":["saves","borrows","neither","cannot decide"],"ex":"","src":null},{"t":"n","lv":2,"q":"Betty: M₀ = 1500, M₁ = 1800, U = C₀C₁², R = 0.2. Optimal C₀?","a":1000.0,"tol":10.0,"ex":"C₁ = 2.4C₀ and C₁ = 3600 − 1.2C₀.","src":null},{"t":"n","lv":3,"q":"Same. Savings?","a":500.0,"tol":5.0,"ex":"","src":null},{"t":"n","lv":4,"q":"Simone: M₀ = 5000, M₁ = 13200, U = √(C₀C₁), R = 10%. C₀?","a":8500.0,"tol":85.0,"ex":"C₀ = PV/2 = 8500 → borrows 3500.","src":"General exam"},{"t":"n","lv":5,"q":"Francesca: M₀ = 4000, M₁ = 2000, U = C₀C₁, R = 25%. Savings?","a":1200.0,"tol":12.0,"ex":"C₀ = 2800 → S = 1200.","src":"PS6"}],"u10c4":[{"t":"m","lv":1,"q":"When R rises, a saver…","o":["stays a saver","becomes a borrower","stops saving","always saves less"],"ex":"","src":null},{"t":"m","lv":2,"q":"Income effect of R↑ for a borrower:","o":["poorer → C₀ falls","richer → C₀ rises","none","C₁ rises"],"ex":"","src":null},{"t":"n","lv":3,"q":"Adele: M₀ = 120, M₁ = 72, U = C₀C₁, R = 20%. Savings?","a":30.0,"tol":0.3,"ex":"C₀ = 90 → S = 30.","src":"PS6"},{"t":"n","lv":4,"q":"Same, R = 50%. Savings?","a":36.0,"tol":0.36,"ex":"C₀ = 84 → S = 36.","src":"PS6"},{"t":"n","lv":5,"q":"Simone at R = 20%: how much does he borrow?","a":3000.0,"tol":30.0,"ex":"C₀ = 19200/2.4 = 8000 → borrows 3000.","src":"General exam"}],"u10c5":[{"t":"n","lv":1,"q":"Emma (600; 1310), R = 0.1. FV?","a":1970.0,"tol":19.7,"ex":"","src":null},{"t":"n","lv":2,"q":"Diego (700; 1210), R = 0.1. PV?","a":1800.0,"tol":18.0,"ex":"","src":null},{"t":"n","lv":3,"q":"Betty: C₁ at the optimum?","a":2400.0,"tol":24.0,"ex":"C₁ = 2.4·1000.","src":null},{"t":"n","lv":4,"q":"Simone (R = 10%): optimal C₁?","a":9350.0,"tol":93.5,"ex":"","src":null},{"t":"n","lv":5,"q":"Adele (R = 50%): optimal C₁?","a":126.0,"tol":1.26,"ex":"C₁ = 1.5·84.","src":null}],"u11c1":[{"t":"m","lv":1,"q":"A lottery is described by…","o":["states, their probabilities and payoffs","only the expected value","a utility function","a price"],"ex":"","src":null},{"t":"n","lv":2,"q":"Lottery: 0 (0.1), 10000 (0.7), 40000 (0.2). Expected value?","a":15000.0,"tol":150.0,"ex":"7000 + 8000 = 15000.","src":null},{"t":"n","lv":3,"q":"Win 289 with p = 0.51, else 49. Expected value?","a":171.4,"tol":1.714,"ex":"","src":null},{"t":"n","lv":4,"q":"Probabilities 0.2, 0.3, x. Payoffs 100, 50, 0. EV?","a":35.0,"tol":0.35,"ex":"x = 0.5; EV = 20 + 15 = 35.","src":null},{"t":"n","lv":5,"q":"Lottery A: 1500 (0.3) or 500. B: 2000 (0.25) or 400. EV of B?","a":800.0,"tol":8.0,"ex":"Both have EV 800.","src":"PS7"}],"u11c2":[{"t":"m","lv":1,"q":"Expected utility is…","o":["Σ pᵢ·U(Vᵢ)","U(Σ pᵢVᵢ)","Σ Vᵢ","max U(Vᵢ)"],"ex":"","src":null},{"t":"n","lv":2,"q":"U = √x; 10000 or 40000 (50/50). EU?","a":150.0,"tol":1.5,"ex":"","src":null},{"t":"n","lv":3,"q":"U = √x; 0 (0.1), 10000 (0.7), 40000 (0.2). EU?","a":110.0,"tol":1.1,"ex":"","src":null},{"t":"n","lv":4,"q":"Edward: U = √x; Milan shirts 144 (p 0.45) or 64. EU?","a":9.8,"tol":0.098,"ex":"9.8 < √100 = 10: do not invest.","src":null},{"t":"n","lv":5,"q":"Edward: Inter shirts 144 if Milan loses (p 0.55) or 64. EU?","a":10.2,"tol":0.102,"ex":"10.2 > 10: invest.","src":null}],"u11c3":[{"t":"m","lv":1,"q":"A risk-averse person has…","o":["CE < EV and RP > 0","CE > EV","RP < 0","a convex utility"],"ex":"","src":null},{"t":"n","lv":2,"q":"U = √x; 10000 or 40000 (50/50). CE?","a":22500.0,"tol":225.0,"ex":"","src":null},{"t":"n","lv":3,"q":"Same. Risk premium?","a":2500.0,"tol":25.0,"ex":"","src":null},{"t":"n","lv":4,"q":"Claudia: U = √x, bike 1600 stolen with p = 0.5. Risk premium?","a":400.0,"tol":4.0,"ex":"EU = 20 → CE = 400; EP = 800.","src":"General exam"},{"t":"n","lv":5,"q":"Risk lover U = x²/1,000,000; 10000 or 40000 (50/50). CE?","a":29154.7595,"tol":291.5476,"ex":"EU = 850 → CE ≈ 29155 > EV.","src":null}],"u11c4":[{"t":"m","lv":1,"q":"An actuarially fair premium is…","o":["P = p·B","P = B","P = W − CE","P = 0"],"ex":"","src":null},{"t":"n","lv":2,"q":"Car 9000, stolen with p = 0.1, full coverage. Fair premium?","a":900.0,"tol":9.0,"ex":"","src":null},{"t":"m","lv":3,"q":"A risk-neutral person and fair insurance:","o":["indifferent","always buys","never buys","buys half"],"ex":"","src":null},{"t":"n","lv":4,"q":"Laura: 10000 + car 4400, p = 0.2. Fair full premium?","a":880.0,"tol":8.8,"ex":"","src":null},{"t":"n","lv":5,"q":"W = 40000, accident leaves 10000 (p 0.1), U = √x. EU with full cover at the fair premium?","a":192.3538,"tol":1.9235,"ex":"Fair premium 3000 → √37000 ≈ 192.35 > EU without cover 190.","src":null}],"u11c5":[{"t":"m","lv":1,"q":"The maximum premium for full insurance is…","o":["W − CE = P_fair + RP","P_fair","RP","EV"],"ex":"","src":null},{"t":"n","lv":2,"q":"W = 9000, total loss p = 0.1, U = √x. CE?","a":7290.0,"tol":72.9,"ex":"EU ≈ 85.38 → CE ≈ 7290.","src":null},{"t":"n","lv":3,"q":"Same. Maximum premium?","a":1710.0,"tol":17.1,"ex":"9000 − 7290 = 1710.","src":null},{"t":"n","lv":4,"q":"W = 10000, loss to 6400 with p = 0.2, U = √W. Maximum premium?","a":784.0,"tol":7.84,"ex":"EU = 96 → CE = 9216 → 784.","src":"PS7"},{"t":"n","lv":5,"q":"Same. Maximum profit of a monopolist insurer?","a":64.0,"tol":0.64,"ex":"784 − expected loss 720 = 64 = RP.","src":"PS7"}],"u11c6":[{"t":"m","lv":1,"q":"Competitive risk-neutral insurers set the premium at…","o":["the fair premium","the maximum premium","zero","the risk premium"],"ex":"","src":null},{"t":"m","lv":2,"q":"Who buys insurance in that market?","o":["All and only risk-averse people","Everyone","Only risk lovers","Nobody"],"ex":"","src":null},{"t":"n","lv":3,"q":"1000 people, W = 10000, p = 0.3. Equilibrium premium?","a":3000.0,"tol":30.0,"ex":"","src":null},{"t":"n","lv":4,"q":"Same, p rises to 0.6. Equilibrium quantity?","a":1000.0,"tol":10.0,"ex":"Still all risk-averse people.","src":null},{"t":"m","lv":5,"q":"Why is this market efficient?","o":["Risk goes to those who don't mind it","Prices are low","Insurers profit","Nobody bears risk"],"ex":"","src":null}],"u11c7":[{"t":"n","lv":1,"q":"Giulia: asset 64 lost with p = 1/4, U = √W. CE?","a":36.0,"tol":0.36,"ex":"EU = 6 → 36.","src":"PS6"},{"t":"n","lv":2,"q":"Same. RP?","a":12.0,"tol":0.12,"ex":"EP 48.","src":"PS6"},{"t":"n","lv":3,"q":"Mario: W = 10000, total loss p = 0.2, U = √W; partial indemnity 7000 for 2400. EU?","a":83.307,"tol":0.8331,"ex":"≈ 83.31 < √7000 ≈ 83.67 (full cover).","src":"General exam"},{"t":"n","lv":4,"q":"Laura: CE without insurance (10000 + car 4400, p = 0.2, U = √W)?","a":13456.0,"tol":134.56,"ex":"EU = 116 → 13456.","src":"PS7"},{"t":"n","lv":5,"q":"Laura: WTP for full insurance?","a":944.0,"tol":9.44,"ex":"14400 − 13456 = 944.","src":"PS7"}],"u12c1":[{"t":"m","lv":1,"q":"Adverse selection is about…","o":["hidden characteristics known by one side before the contract","hidden actions after the contract","externalities","taxes"],"ex":"","src":null},{"t":"n","lv":2,"q":"Lemons: buyer 1300, seller 1000; peaches: buyer 2300, seller 2000. p = 0.5. Buyers' EV?","a":1800.0,"tol":18.0,"ex":"","src":null},{"t":"n","lv":3,"q":"Same. Minimum share of peaches for peaches to trade?","a":0.7,"tol":0.01,"ex":"2300p + 1300(1 − p) ≥ 2000 → p ≥ 0.7.","src":null},{"t":"m","lv":4,"q":"Buyers 10000/6000/2000, sellers 7000/5000/1000, equal shares. Equilibrium?","o":["Only low-quality cars trade, price 1000–2000","All cars trade","Only good cars","No trade"],"ex":"Unraveling.","src":null},{"t":"n","lv":5,"q":"Sellers' values uniform 1000–2000, buyers +300. Highest seller value that trades?","a":1600.0,"tol":16.0,"ex":"V = ½(1000 + V) + 300.","src":null}],"u12c2":[{"t":"n","lv":1,"q":"Two groups, p = 0.25 and 0.75, demand shares 1/4 and 3/4. Average risk?","a":0.625,"tol":0.01,"ex":"","src":null},{"t":"n","lv":2,"q":"W = 10000. Pooled fair premium?","a":6250.0,"tol":62.5,"ex":"","src":null},{"t":"n","lv":3,"q":"Low risk demand P = 10000 − 15Q_A. Quantity at 6250?","a":250.0,"tol":2.5,"ex":"","src":null},{"t":"n","lv":4,"q":"High risk P = 10000 − 5Q_B. Quantity at 6250?","a":750.0,"tol":7.5,"ex":"","src":null},{"t":"m","lv":5,"q":"Compared with observable risk, with one premium…","o":["low-risk buy fewer, high-risk buy more","both buy more","both buy fewer","nothing changes"],"ex":"","src":"PS7"}],"u12c3":[{"t":"n","lv":1,"q":"V_H = 12000, Q_H = 0.05(W − 2000). H hired with observable ability?","a":500.0,"tol":5.0,"ex":"","src":null},{"t":"n","lv":2,"q":"V_L = 6000, Q_L = 0.1(W − 2000). L hired with observable ability?","a":400.0,"tol":4.0,"ex":"","src":null},{"t":"n","lv":3,"q":"Hidden ability. Share of H at every wage?","a":0.3333,"tol":0.01,"ex":"0.05/0.15.","src":null},{"t":"n","lv":4,"q":"Pooled wage?","a":8000.0,"tol":80.0,"ex":"⅓·12000 + ⅔·6000.","src":null},{"t":"n","lv":5,"q":"At W = 8000, how many H are hired?","a":300.0,"tol":3.0,"ex":"0.05·6000.","src":null}],"u12c4":[{"t":"n","lv":1,"q":"V_H = 7000, V_L = 3000, Q_H = 0.2(W − 1000), Q_L = 0.6(W − 1000). Share of H?","a":0.25,"tol":0.01,"ex":"0.2/0.8.","src":"General exam"},{"t":"n","lv":2,"q":"Same. Pooled wage?","a":4000.0,"tol":40.0,"ex":"","src":"General exam"},{"t":"n","lv":3,"q":"V_H = 190, V_L = 130, Q_H = 0.1(W − 80), Q_L = 0.1(W − 10). Pooled wage?","a":150.0,"tol":1.5,"ex":"2W² − 410W + 16500 = 0 → 150.","src":"PS7"},{"t":"n","lv":4,"q":"Same. DWL?","a":100.0,"tol":1.0,"ex":"","src":"PS7"},{"t":"m","lv":5,"q":"When can only low types be hired (unraveling)?","o":["When no wage both covers H types' outside option and breaks even with the pool","When V_H > V_L","Always","Never"],"ex":"","src":null}],"u12c5":[{"t":"m","lv":1,"q":"Signaling is when…","o":["the informed side acts to reveal its type","the uninformed side offers a menu","the state regulates","prices fall"],"ex":"","src":null},{"t":"m","lv":2,"q":"Screening is when…","o":["the uninformed side offers a menu so types self-select","the informed side signals","a law forces disclosure","goods are rationed"],"ex":"","src":null},{"t":"m","lv":3,"q":"A warranty on a used car is…","o":["a signal of quality","screening","a tax","a public good"],"ex":"","src":null},{"t":"m","lv":4,"q":"Insurance menus of deductibles are…","o":["screening","signaling","a public remedy","moral hazard"],"ex":"","src":null},{"t":"m","lv":5,"q":"Which is a public remedy for adverse selection in insurance?","o":["Mandatory insurance","Warranties","Online ratings","Reputation"],"ex":"","src":null}],"u12c6":[{"t":"m","lv":1,"q":"H worth 2000, L 1000, 60% H, outside option 1500. Equilibrium?","o":["Both hired at 1600","Only H at 2000","Only L at 1000","None"],"ex":"","src":"PS7"},{"t":"n","lv":2,"q":"Insurance A (p 0.25, P = 10000 − 15Q_A), B (p 0.5, P = 10000 − 10Q_B). Pooled p?","a":0.4,"tol":0.01,"ex":"","src":"PS7"},{"t":"n","lv":3,"q":"Same. Pooled premium?","a":4000.0,"tol":40.0,"ex":"","src":"PS7"},{"t":"n","lv":4,"q":"Same. Total DWL?","a":125000.0,"tol":1250.0,"ex":"","src":"PS7"},{"t":"n","lv":5,"q":"V_H = 7000, V_L = 3000 example: L hired at pooled wage 4000?","a":1800.0,"tol":18.0,"ex":"0.6·3000.","src":"General exam"}],"u13c1":[{"t":"m","lv":1,"q":"Moral hazard is about…","o":["a hidden action after the contract","a hidden type before","an externality","a tax"],"ex":"","src":null},{"t":"m","lv":2,"q":"In the principal-agent problem the principal…","o":["cannot observe the agent's action","chooses the agent's effort","is risk averse","is the worker"],"ex":"","src":null},{"t":"m","lv":3,"q":"Paying on outcomes exposes the agent to…","o":["risk","no risk","taxes","adverse selection"],"ex":"","src":null},{"t":"m","lv":4,"q":"The incentive-insurance trade-off means…","o":["stronger incentives impose more risk on a risk-averse agent","incentives are free","insurance raises effort","nothing"],"ex":"","src":null},{"t":"m","lv":5,"q":"A fixed wage under hidden effort leads to…","o":["low effort","high effort","no participation","efficiency"],"ex":"","src":null}],"u13c2":[{"t":"n","lv":1,"q":"u = √w − φ(e), φ(1) = 2, reservation 4. First-best wage for high effort?","a":36.0,"tol":0.36,"ex":"√w = 6.","src":null},{"t":"n","lv":2,"q":"Same, low effort wage?","a":16.0,"tol":0.16,"ex":"","src":null},{"t":"n","lv":3,"q":"q_S = 100, q_F = 20, p_S(high) = 0.8. Profit with high effort FB?","a":48.0,"tol":0.48,"ex":"84 − 36 = 48.","src":null},{"t":"n","lv":4,"q":"p_S(low) = 0.4. Profit with low effort?","a":36.0,"tol":0.36,"ex":"52 − 16 = 36.","src":null},{"t":"n","lv":5,"q":"Manager: revenue 12000/3000, p 3/4 or 1/4, D(e_H) = 20, Ū = 70. FB profit with high effort?","a":1650.0,"tol":16.5,"ex":"W = 90² = 8100 → 1650.","src":"Past exam"}],"u13c3":[{"t":"n","lv":1,"q":"ICC: √w_S − √w_F ≥ φ/(p_H − p_L) with φ = 2, p = 0.8/0.4. Minimum difference?","a":5.0,"tol":0.05,"ex":"","src":null},{"t":"n","lv":2,"q":"With PC binding (reservation 4), w_F?","a":4.0,"tol":0.04,"ex":"√w_F = 2.","src":null},{"t":"n","lv":3,"q":"w_S?","a":49.0,"tol":0.49,"ex":"√w_S = 7.","src":null},{"t":"n","lv":4,"q":"Second-best profit?","a":44.0,"tol":0.44,"ex":"44.","src":null},{"t":"n","lv":5,"q":"PS7: revenue 5000/1000, p 0.7/0.2, D = 10, Ū = 40. Second-best profit?","a":1216.0,"tol":12.16,"ex":"w_F = 1296, w_S = 3136 → 1216.","src":"PS7"}],"u13c4":[{"t":"m","lv":1,"q":"With a risk-neutral agent, moral hazard…","o":["causes no inefficiency","always causes inefficiency","makes effort impossible","raises wages"],"ex":"","src":null},{"t":"n","lv":2,"q":"Revenue 3000/1000, p 3/4 or 1/4, U = W − 400e, Ū = 225. Expected wage needed?","a":625.0,"tol":6.25,"ex":"","src":null},{"t":"n","lv":3,"q":"Same. Owner profit with high effort?","a":1875.0,"tol":18.75,"ex":"1875.","src":null},{"t":"n","lv":4,"q":"Limited liability w ≥ 100. Expected wage?","a":700.0,"tol":7.0,"ex":"w_F = 100, w_S = 900 → 700.","src":null},{"t":"n","lv":5,"q":"Same. Owner profit (outside option 1850)?","a":1800.0,"tol":18.0,"ex":"1800 < 1850 → not hired.","src":null}],"u13c5":[{"t":"n","lv":1,"q":"PS7: FB profit?","a":1300.0,"tol":13.0,"ex":"","src":"PS7"},{"t":"n","lv":2,"q":"PS7: cost of moral hazard?","a":84.0,"tol":0.84,"ex":"84 = RP.","src":"PS7"},{"t":"n","lv":3,"q":"Manager: SB w_F (√W_F = 60)?","a":3600.0,"tol":36.0,"ex":"","src":"Past exam"},{"t":"n","lv":4,"q":"Manager: SB w_S?","a":10000.0,"tol":100.0,"ex":"","src":"Past exam"},{"t":"n","lv":5,"q":"Manager: SB profit?","a":1350.0,"tol":13.5,"ex":"1350.","src":"Past exam"}],"u14c1":[{"t":"m","lv":1,"q":"Limited liability means the borrower repays…","o":["nothing if the project fails","always D","double","only interest"],"ex":"","src":null},{"t":"n","lv":2,"q":"Loan 65, success p = 0.8. Minimum repayment D for the bank?","a":81.25,"tol":0.8125,"ex":"81.25.","src":null},{"t":"n","lv":3,"q":"Same. Entrepreneur's expected payoff?","a":15.0,"tol":0.15,"ex":"15.","src":null},{"t":"n","lv":4,"q":"Low talent p = 0.4. Repayment needed?","a":162.5,"tol":1.625,"ex":"162.5 > 100: no loan.","src":null},{"t":"m","lv":5,"q":"Without limited liability (repay 65 always)…","o":["only high-talent borrow and effort is high","nobody borrows","low types borrow","rationing"],"ex":"","src":null}],"u14c2":[{"t":"n","lv":1,"q":"p_h = 0.5. Repayment needed?","a":108.3333,"tol":1.0833,"ex":"108.33 > 100 → no loan.","src":null},{"t":"n","lv":2,"q":"Threshold p_h for lending?","a":0.625,"tol":0.01,"ex":"","src":null},{"t":"n","lv":3,"q":"Loan 450, revenue 1000, p 0.6/0.2, p_h = 0.5. Repayment needed?","a":1125.0,"tol":11.25,"ex":"1125 > 1000.","src":null},{"t":"n","lv":4,"q":"Revenue 20000, p 0.7/0.2, p_h = 0.5. Max loan?","a":9000.0,"tol":90.0,"ex":"9000.","src":null},{"t":"n","lv":5,"q":"Revenue 1200, p 0.8/0.4, 60% good. Max loan?","a":768.0,"tol":7.68,"ex":"768.","src":"PS7"}],"u14c3":[{"t":"n","lv":1,"q":"ICC: 0.8(100 − D) − 10 ≥ 0.4(100 − D). Max D?","a":75.0,"tol":0.75,"ex":"","src":null},{"t":"n","lv":2,"q":"Bank needs D ≥ ?","a":81.25,"tol":0.8125,"ex":"","src":null},{"t":"m","lv":3,"q":"Result with hidden effort?","o":["No loan: 75 < 81.25","Loan at 75","Loan at 81.25","Low effort loan"],"ex":"","src":null},{"t":"n","lv":4,"q":"Max loan with hidden effort (bank: 0.8·75 ≥ M)?","a":60.0,"tol":0.6,"ex":"","src":"Mock"},{"t":"m","lv":5,"q":"Why does raising D not help?","o":["Above 75 the entrepreneur shirks","Banks dislike profit","Law","Demand"],"ex":"","src":null}],"u14c4":[{"t":"n","lv":1,"q":"Own capital needed: A ≥ 65 − 0.8·75?","a":5.0,"tol":0.05,"ex":"","src":null},{"t":"n","lv":2,"q":"Project 60, revenue 100, p 0.75/0.5, cost 10. ICC max R?","a":60.0,"tol":0.6,"ex":"0.25(100 − R) ≥ 10.","src":"PS7"},{"t":"n","lv":3,"q":"Same. Own capital needed?","a":15.0,"tol":0.15,"ex":"15.","src":"PS7"},{"t":"n","lv":4,"q":"With A = 10 in the course example, bank requires D ≥ ?","a":68.75,"tol":0.6875,"ex":"68.75 ≤ 75 → loan.","src":null},{"t":"m","lv":5,"q":"Less own capital than needed leads to…","o":["credit rationing","overinvestment","higher effort","efficiency"],"ex":"","src":null}],"u14c5":[{"t":"n","lv":1,"q":"Cost 60, revenue 120, p 0.8/0.4. Repayment with observable H?","a":75.0,"tol":0.75,"ex":"","src":"PS7"},{"t":"n","lv":2,"q":"Hidden type, share p of H. Threshold p?","a":0.25,"tol":0.01,"ex":"120(0.4 + 0.4p) ≥ 60.","src":"PS7"},{"t":"n","lv":3,"q":"p = 0.5. Repayment?","a":100.0,"tol":1.0,"ex":"60/0.6.","src":"PS7"},{"t":"n","lv":4,"q":"p = 0.15. Max loan?","a":55.2,"tol":0.552,"ex":"55.2 < 60: rationing.","src":"PS7"},{"t":"m","lv":5,"q":"p = 0.5 outcome?","o":["Overinvestment: low types also financed","Rationing","Only H","No loans"],"ex":"","src":"PS7"}]},"tf":{"u1c1":[{"s":"If the price of a trade rises, total surplus of that trade falls.","v":false,"w":"The price only moves surplus from buyer to seller; total surplus = value − cost does not change.","src":null},{"s":"An allocation is efficient when it gives the largest possible total surplus.","v":true,"w":"That is the definition of efficiency used in the course.","src":null}],"u1c2":[{"s":"If the price of a good rises, its demand curve shifts to the left.","v":false,"w":"Own-price changes are movements along the curve, not shifts.","src":"PS1"}],"u1c3":[{"s":"More firms entering a market shift supply to the right.","v":true,"w":"Market supply adds up the firms' supplies; more firms → more quantity at each price.","src":null}],"u1c4":[{"s":"A demand shock moves price and quantity in the same direction.","v":true,"w":"Demand shifts move the equilibrium along the supply curve, which slopes up.","src":null},{"s":"Forecast: more electric cars traded at a lower price. This fits an increase in supply.","v":true,"w":"P down and Q up = movement along demand, caused by supply shifting right.","src":"PS1"}],"u1c5":[{"s":"If demand rises and supply falls, the equilibrium price certainly rises.","v":true,"w":"Both shifts push the price up; only the quantity is ambiguous.","src":null}],"u1c6":[{"s":"The first welfare theorem says competitive equilibria are efficient.","v":true,"w":"Efficient = no other allocation gives more total surplus.","src":null}],"u1c7":[{"s":"If the price of a good increases, nothing happens to its demand curve.","v":true,"w":"It is a movement along the same curve.","src":"PS1"}],"u2c1":[{"s":"With preference for variety, the average of two indifferent bundles is at least as good as each of them.","v":true,"w":"That is convexity.","src":null}],"u2c2":[{"s":"U = X²Y and U = X⁴Y² represent the same preferences.","v":true,"w":"The second is the square of the first (α/β is 2 in both).","src":null}],"u2c3":[{"s":"Convex preferences mean the MRS falls as we move right along an indifference curve.","v":true,"w":"Diminishing MRS.","src":"General exam"}],"u2c4":[{"s":"If all prices rise by 10%, income must rise by 10% to keep the same utility.","v":true,"w":"The budget line returns exactly to its old position.","src":null}],"u2c5":[{"s":"With Cobb-Douglas utility (σ = 0) the optimum is always interior.","v":true,"w":"MRS goes to infinity or zero at the axes, so corners are never optimal.","src":null}],"u2c6":[{"s":"With U = X^0.3Y^0.7, if income doubles the quantity of Y doubles.","v":true,"w":"Y = 0.7M/P_Y is proportional to M.","src":"PS1"}],"u2c7":[{"s":"With Cobb-Douglas preferences the cross-price effect is zero.","v":true,"w":"Demand for X does not depend on P_Y.","src":null}],"u2c8":[{"s":"For a price increase, ΔCS lies between EV and CV.","v":true,"w":"Example: EV 180 < ΔCS 249.5 < CV 360.","src":null}],"u2c9":[{"s":"Carmen (M = 20, U = (X+10)(Y+10), P_Y = 2) spends all on Y: so P_X must be below 4.","v":false,"w":"At (0,10) MRS = 2; the corner on Y needs MRS ≤ P_X/2, i.e. P_X ≥ 4.","src":"1st partial"}],"u3c1":[{"s":"With Q = A√L, the marginal product is always below the average product.","v":true,"w":"MP = A/(2√L) = AP/2.","src":null}],"u3c2":[{"s":"If MC is above AC, average cost is rising.","v":true,"w":"Adding a unit that costs more than the average pulls the average up.","src":null},{"s":"Q = 5L and w = 30: marginal cost is constant at 6.","v":true,"w":"MC = w/MP_L = 30/5.","src":"General exam"}],"u3c3":[{"s":"If the wage rises, the efficient scale Q_eff becomes smaller.","v":true,"w":"Q_eff = A√(FC/W).","src":"PS2"}],"u3c4":[{"s":"In the long run a price-taker with P > AC_min produces where MC = P.","v":true,"w":"Profit is positive there.","src":null}],"u3c5":[{"s":"With VC = cQ², a firm always produces in the short run if P > 0.","v":true,"w":"min AVC = 0.","src":null}],"u3c6":[{"s":"In the long run, producer surplus equals profit.","v":true,"w":"All costs are avoidable in the long run.","src":null}],"u3c7":[{"s":"If the fixed cost rises, the long-run price in a competitive market rises.","v":true,"w":"P = AC_min = 2√(FC·W)/A.","src":null}],"u4c1":[{"s":"Short-run market supply depends on the firms' fixed costs.","v":false,"w":"FC does not enter MC.","src":null}],"u4c2":[{"s":"In the long run, the price depends only on costs, not on demand.","v":true,"w":"Long-run supply is flat at AC_min.","src":null},{"s":"If W rises, the long-run price rises and each firm produces less.","v":true,"w":"AC_min ↑, Q_eff = A√(FC/W) ↓.","src":"PS2"}],"u4c3":[{"s":"A competitive equilibrium is efficient even in the short run, given the number of firms.","v":true,"w":"Total surplus is maximized for that number of firms.","src":null}],"u4c4":[{"s":"Along a linear demand curve the elasticity is the same at every point.","v":false,"w":"It changes: elastic above the midpoint, inelastic below.","src":null}],"u4c5":[{"s":"With demand Q = k/P, total spending is the same at every price.","v":true,"w":"|E| = 1 everywhere.","src":null}],"u4c6":[{"s":"Mario's elasticity is zero; if the price rises 5%, his spending does not change.","v":false,"w":"Quantity is fixed, so spending rises 5%.","src":"General exam"}],"u5c1":[{"s":"MR is positive where demand is elastic.","v":true,"w":"MR = P(1 + 1/E) > 0 iff |E| > 1.","src":null}],"u5c2":[{"s":"A monopolist produces half the competitive quantity when demand is linear and MC constant.","v":true,"w":"(a−c)/(2b) vs (a−c)/b.","src":null}],"u5c3":[{"s":"Less elastic demand allows a higher markup.","v":true,"w":"Lerner = −1/E.","src":null}],"u5c4":[{"s":"Demand P = 10 − Q/2, MC = 2: a tariff with fee 64 + 2 per unit earns the perfect-discrimination profit.","v":true,"w":"CS at P = 2 is ½·16·8 = 64.","src":"General exam"}],"u5c5":[{"s":"In second-degree discrimination the seller must know who is a high-value buyer.","v":false,"w":"No: the menu makes buyers reveal it by self-selection.","src":null}],"u5c6":[{"s":"The group with less elastic demand pays the higher price.","v":true,"w":"Lerner rule group by group.","src":null}],"u5c7":[{"s":"Q = 120 − P: whatever its costs, the monopolist never produces more than 40.","v":false,"w":"With MC = 20 it produces 50; the limit is 60.","src":"General exam"}],"u6c1":[{"s":"If iterated elimination leaves one profile, it is the unique Nash equilibrium.","v":true,"w":"","src":"1st partial B"}],"u6c2":[{"s":"Every Nash equilibrium is efficient for the players.","v":false,"w":"Prisoner's dilemma: the NE is worse for both than cooperation.","src":null}],"u6c3":[{"s":"In Cournot, the firm with the lower marginal cost produces more.","v":true,"w":"","src":null}],"u6c4":[{"s":"PS is higher under Cournot than under Bertrand with homogeneous goods.","v":true,"w":"Bertrand gives P = MC and zero profit.","src":"PS4"}],"u6c5":[{"s":"Bertrand with MC = 3 and 5: firm 2 sells half of the market at price 5.","v":false,"w":"Firm 1 undercuts to just below 5 and sells to everyone.","src":null}],"u6c6":[{"s":"Tacit collusion is easier when firms interact repeatedly.","v":true,"w":"Fear of future price wars sustains high prices.","src":null}],"u6c7":[{"s":"Bertrand with capacity 1000 each, P = 8 − Q/1000, MC = 2: each earns 4000.","v":true,"w":"P = 6, profit (6 − 2)·1000.","src":"1st partial B"}],"u7c1":[{"s":"A lump-sum tax does not distort choices.","v":true,"w":"It does not depend on quantity.","src":null}],"u7c2":[{"s":"If supply is perfectly elastic, buyers pay all of the tax.","v":true,"w":"P_s cannot fall.","src":null}],"u7c3":[{"s":"The DWL of a tax is small when demand is very inelastic.","v":true,"w":"Quantity hardly changes.","src":null}],"u7c4":[{"s":"Who receives a subsidy legally decides who gains more from it.","v":false,"w":"Elasticities decide, as with taxes.","src":null}],"u7c5":[{"s":"With a price floor, consumer surplus always falls.","v":true,"w":"ΔCS = −(A + B).","src":null}],"u7c6":[{"s":"A price cap above the monopoly price changes nothing.","v":true,"w":"The monopolist already charges less.","src":null}],"u7c7":[{"s":"A tariff increases national welfare in a small open economy.","v":false,"w":"Two DWL triangles; only a large economy may gain via terms of trade.","src":null}],"u7c8":[{"s":"Q_d = 24 − 2P, Q_s = 2P, T = 4: consumers pay 1 more, producers 3 less.","v":false,"w":"+2 and −2.","src":"PS5"}],"u8c1":[{"s":"The optimal amount of pollution is usually zero.","v":false,"w":"Usually positive: where MSB = MSC.","src":null}],"u8c2":[{"s":"With a positive consumption externality, the market under-consumes.","v":true,"w":"MSB > MPB.","src":null}],"u8c3":[{"s":"With a negative externality, monopoly is always better than competition.","v":false,"w":"Only if Q_M is close to Q_SO.","src":null}],"u8c4":[{"s":"Under Coase, the initial allocation of rights changes the efficient outcome.","v":false,"w":"Only the distribution.","src":null}],"u8c5":[{"s":"Tradable permits put a price on the externality.","v":true,"w":"Firms that pollute must buy permits.","src":null}],"u8c6":[{"s":"Vaccines example: a subsidy of 5 per vaccination is optimal.","v":false,"w":"s* = 3.","src":null}],"u8c7":[{"s":"In the clean-park game (cost 10, benefit 8 each), not contributing is dominant.","v":true,"w":"Prisoner's dilemma.","src":null}],"u8c8":[{"s":"In a competitive market with a negative externality, quantity exceeds the efficient level.","v":true,"w":"","src":"Mock"}],"u9c1":[{"s":"The budget line in the (N, C) plane has slope −W/P_C.","v":true,"w":"Real wage.","src":null}],"u9c2":[{"s":"With Cobb-Douglas utility and M₀ = 0, the person always works.","v":true,"w":"W₀ = 0.","src":null}],"u9c3":[{"s":"With Cobb-Douglas utility and M₀ > 0, labor supply rises with the wage.","v":true,"w":"L = T − (a/(a+b))(M₀ + WT)/W.","src":null}],"u9c4":[{"s":"A firm's labor demand curve is its MLR curve.","v":true,"w":"","src":null}],"u9c5":[{"s":"With perfectly inelastic labor supply, higher demand raises employment but not the wage.","v":false,"w":"The wage rises; employment is fixed.","src":"PS6"}],"u9c6":[{"s":"A minimum wage under monopsony can raise employment.","v":true,"w":"If W_M < W_min ≤ W*.","src":null}],"u9c7":[{"s":"Under monopsony the wage is below the marginal labor revenue.","v":true,"w":"Markdown.","src":null}],"u10c1":[{"s":"A flow can have a smaller PV but a larger FV than another flow.","v":false,"w":"FV = (1+R)PV: same ranking.","src":null}],"u10c2":[{"s":"If R rises, the IBC rotates clockwise around the endowment.","v":true,"w":"","src":null}],"u10c3":[{"s":"Francesca (M₀ = 4000, M₁ = 2000, U = C₀C₁, R = 25%) is a saver.","v":true,"w":"MRS(ω) = 0.5 < 1.25.","src":"PS6"}],"u10c4":[{"s":"With Cobb-Douglas and positive M₀ and M₁, savings rise with R.","v":true,"w":"","src":null}],"u10c5":[{"s":"Holding endowments fixed, a higher R gives more opportunities to savers.","v":true,"w":"","src":"PS6"}],"u11c1":[{"s":"Choosing by expected value alone means assuming risk neutrality.","v":true,"w":"","src":null}],"u11c2":[{"s":"A person picks the lottery with the highest expected value.","v":false,"w":"With EU theory: highest expected utility.","src":null}],"u11c3":[{"s":"A risk lover will not sell a lottery (0 w.p. 3/4, 8 w.p. 1/4) for 2 or less.","v":true,"w":"CE > EP = 2.","src":"PS6"},{"s":"A: 1500 (0.3) or 500; B: 2000 (0.25) or 400. A risk-averse person could prefer B.","v":false,"w":"Same EP, B more variable.","src":"PS7"}],"u11c4":[{"s":"A risk lover never buys insurance, even if fair.","v":true,"w":"","src":null}],"u11c5":[{"s":"Someone indifferent between full insurance and none pays premium = expected loss + RP.","v":true,"w":"","src":"PS7"}],"u11c6":[{"s":"If the loss probability rises, fewer risk-averse people insure in a competitive market.","v":false,"w":"Premium rises but all risk-averse still insure.","src":null}],"u11c7":[{"s":"Mario prefers full cover for 3000 to indemnity 7000 for 2400.","v":true,"w":"Same EP 7000, less risk.","src":"General exam"}],"u12c1":[{"s":"Adverse selection can make a market disappear.","v":true,"w":"","src":null}],"u12c2":[{"s":"With hidden risk, low-risk people subsidize high-risk ones.","v":true,"w":"","src":null}],"u12c3":[{"s":"With hidden ability, too many low types are hired.","v":true,"w":"600 vs 400.","src":null}],"u12c4":[{"s":"If p_H depends on W, solve W = p_H(W)V_H + (1 − p_H(W))V_L.","v":true,"w":"","src":null}],"u12c5":[{"s":"Certification and warranties are private remedies to adverse selection.","v":true,"w":"","src":null}],"u12c6":[{"s":"Unraveling means good types progressively leave the market.","v":true,"w":"","src":null}],"u13c1":[{"s":"With a risk-averse agent, second best pay is variable and higher in expectation than first best.","v":true,"w":"","src":"PS7"}],"u13c2":[{"s":"In the first best the principal pays a fixed wage.","v":true,"w":"No risk premium needed.","src":null}],"u13c3":[{"s":"PS7: effort requires √W_S − √W_F ≥ 20.","v":true,"w":"0.5(Δ) ≥ 10.","src":"PS7"}],"u13c4":[{"s":"Limited liability can stop a good project from being done.","v":true,"w":"","src":null}],"u13c5":[{"s":"With a risk-neutral agent, second best = first best.","v":true,"w":"","src":null}],"u14c1":[{"s":"Inefficiency comes from asymmetric info combined with limited liability.","v":true,"w":"","src":null}],"u14c2":[{"s":"If p_h ≥ 0.625 everyone is financed, including bad projects.","v":true,"w":"","src":null}],"u14c3":[{"s":"If M < 60 the bank lends.","v":true,"w":"","src":"Mock"}],"u14c4":[{"s":"If A < 15 (PS7 example) the bank can still lend by raising R.","v":false,"w":"Higher R kills incentives.","src":"PS7"}],"u14c5":[{"s":"Loan 11000, revenue 20000, p 0.6/0.4, half talented: the bank lends.","v":false,"w":"Max 10000.","src":"PS7"}]}}</script>
 <script>
 {
+/* ================= data ================= */
 const UNITS=[
  {p:1,t:"Demand and supply",c:["#58cc02","#58a700"],k:["Surplus, efficiency and DWL","Demand curve: shifts vs movements","Supply curve","Equilibrium and shocks","Two shocks at the same time","Partial vs general equilibrium"]},
  {p:1,t:"Consumer choice",c:["#ce82ff","#a568cc"],k:["Preferences and indifference curves","Utility functions","MRS and marginal utilities","Budget constraint","Optimal choice and corner solutions","Cobb-Douglas and σ > 0 demand","Types of goods","Consumer surplus, CV and EV"]},
@@ -264,65 +347,172 @@ const ALL=UNITS.flatMap(u=>u.k.map((k,j)=>({id:`u${u.n}c${j+1}`,u,k,ex:j===u.k.l
 const BYID=Object.fromEntries(ALL.map(x=>[x.id,x]));
 let BANK={ex:{},tf:{}};try{BANK=JSON.parse(document.getElementById("bank").textContent)}catch(e){}
 const LV=["Beginner","Easy","Medium","Hard","Extreme"],LVC=["#58cc02","#1cb0f6","#ff9600","#ff4b4b","#ce82ff"],XPL=[5,10,15,20,30];
+const INT=[1,3,7,14,30];                       // spaced-review intervals in days
+const KIND={learn:["New","#58cc02"],review:["Review","#ff9600"],err:["Error notebook","#ff4b4b"],sim:["Exam sim","#ce82ff"],practice:["Practice","#1cb0f6"]};
+const BASE={review:15,err:10,sim:10,practice:5};
 const OFF=[0,40,64,40,0,-40,-64,-40];
 
+/* ================= helpers ================= */
 const $=i=>document.getElementById(i);
-const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="text")e.textContent=v;else if(k==="cls")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of[].concat(kids))if(c!=null)e.append(c);return e};
+const el=(tag,props={},kids=[])=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(v==null)continue;if(k==="text")e.textContent=v;else if(k==="cls")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of[].concat(kids))if(c!=null&&c!==false)e.append(c);return e};
 const pad=n=>String(n).padStart(2,"0");
 const dayStr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return dayStr(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const today=()=>dayStr(new Date());
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmtNum=v=>{const r=+(+v).toFixed(4);return String(r)};
+const fmtNum=v=>String(+(+v).toFixed(4));
+const fmt=s=>{const t=today();if(s===t)return"today";if(s===shift(t,-1))return"yesterday";return parse(s).toLocaleDateString(undefined,{day:"numeric",month:"short"})};
 
 const FLAME=(a,b)=>`<path d="M16 2c1 5 8 8 9 15a9 9 0 01-18 1c0-4 2-6 3-8 1 3 2 4 3 4-1-5 1-9 3-12z" fill="${a}"/><path d="M16 13c0 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 2 2 2 0-3 0-5 1-7z" fill="${b}"/>`;
 const ON=FLAME("#ff9600","#ffc800"),OFFF=FLAME("var(--off)","var(--offd)"),WHITE=FLAME("#fff","#ffe08a");
+const ICE=(a="#84d8ff",b="#fff")=>`<path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="${a}"/><path d="M16 8v16M9.5 12l13 8M22.5 12l-13 8" stroke="${b}" stroke-width="2.2" stroke-linecap="round"/>`;
 const STAR=`<svg viewBox="0 0 32 32"><path d="M16 3l3.9 8 8.6 1.2-6.3 6 1.6 8.6L16 22.7 8.2 26.8l1.6-8.6-6.3-6 8.6-1.2z" fill="#fff"/></svg>`;
 const CROWN=`<svg viewBox="0 0 32 32"><path d="M5 11l6 5 5-8 5 8 6-5-2 14H7z" fill="#fff"/></svg>`;
+const CRACK=`<svg viewBox="0 0 32 32"><path d="M5 11l6 5 5-8 5 8 6-5-2 14H7z" fill="#fff" opacity=".85"/><path d="M15 9l2 5-3 3 3 4-1 4" stroke="var(--yellowd)" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>`;
 const LOCK=`<svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3" fill="var(--offd)"/><path d="M11 14v-3a5 5 0 0110 0v3" fill="none" stroke="var(--offd)" stroke-width="3"/></svg>`;
 const BOOK=`<svg viewBox="0 0 32 32"><path d="M6 7c4-2 7-2 10 1v18c-3-3-6-3-10-1z" fill="#fff"/><path d="M26 7c-4-2-7-2-10 1v18c3-3 6-3 10-1z" fill="#fff" opacity=".75"/></svg>`;
+const CHEST=`<svg viewBox="0 0 64 64"><rect x="8" y="28" width="48" height="28" rx="5" fill="#ff9600"/><rect x="8" y="28" width="48" height="6" fill="#e07b00"/><path d="M8 28c0-10 8-16 24-16s24 6 24 16z" fill="#ffc800"/><rect x="28" y="24" width="8" height="14" rx="2" fill="#fff"/><circle cx="32" cy="31" r="2" fill="#e07b00"/><rect x="14" y="40" width="36" height="4" rx="2" fill="#e07b00" opacity=".5"/></svg>`;
+const TROPHY=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffc800"/><path d="M20 16h24v10a12 12 0 01-24 0z" fill="#fff"/><path d="M20 19h-5a6 6 0 006 8M44 19h5a6 6 0 01-6 8" fill="none" stroke="#fff" stroke-width="3"/><rect x="29" y="37" width="6" height="7" fill="#fff"/><rect x="22" y="44" width="20" height="5" rx="2.5" fill="#fff"/></svg>`;
+const BADGE=(c,inner)=>`<svg viewBox="0 0 64 64"><path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="${c}"/><path d="M32 9l20 11.5v23L32 55 12 43.5v-23z" fill="#fff" opacity=".18"/>${inner}</svg>`;
 
-// prog: id -> {lv:[day|null x5], day: completion day|null, at}
-let prog={},col=null,live=false;
+/* ================= state ================= */
+// prog: id -> {lv:[day|null x5], day, at, rv:{n,due}}
+// meta: {bonus, boost, days:[], err:{"id:i":{c,due,w}}, fixed, reviews, maxCombo, lucky, chests, sims:{p:best}, ach:[], exam, wk}
+let prog={},meta=blankMeta(),col=null,live=false;
+function blankMeta(){return{bonus:0,boost:0,days:[],err:{},fixed:0,reviews:0,maxCombo:0,lucky:0,chests:0,sims:{},ach:[],exam:"",wk:""}}
+function normMeta(v){const m=blankMeta();if(!v||typeof v!=="object")return m;
+  for(const k of["bonus","boost","fixed","reviews","maxCombo","lucky","chests"])m[k]=+v[k]||0;
+  if(Array.isArray(v.days))m.days=v.days.filter(d=>typeof d==="string");
+  if(Array.isArray(v.ach))m.ach=v.ach.filter(a=>typeof a==="string");
+  if(v.err&&typeof v.err==="object")for(const[k,e]of Object.entries(v.err)){const[id,i]=k.split(":");if(BYID[id]&&+i>=0&&+i<5&&e)m.err[k]={c:+e.c||0,due:typeof e.due==="string"?e.due:today(),w:+e.w||1}}
+  if(v.sims&&typeof v.sims==="object")for(const p of["0","1","2"])if(+v.sims[p])m.sims[p]=+v.sims[p];
+  if(typeof v.exam==="string")m.exam=v.exam;if(typeof v.wk==="string")m.wk=v.wk;return m}
 function norm(v){
   if(!v||typeof v!=="object")return null;
   let lv=Array.isArray(v.lv)?v.lv.slice(0,5).map(d=>typeof d==="string"?d:null):null;
-  if(!lv){if(typeof v.day!=="string")return null;lv=Array(5).fill(v.day)} // v1: concept ticked as done
+  if(!lv){if(typeof v.day!=="string")return null;lv=Array(5).fill(v.day)}
   while(lv.length<5)lv.push(null);
   const day=lv.every(Boolean)?(typeof v.day==="string"?v.day:lv.slice().sort().pop()):null;
-  return {lv,day,at:+v.at||0};
+  const o={lv,day,at:+v.at||0};
+  if(day){o.rv=v.rv&&typeof v.rv.due==="string"?{n:Math.max(0,Math.min(INT.length-1,+v.rv.n||0)),due:v.rv.due}:{n:0,due:shift(day,1)}}
+  return o;
 }
 try{const c=JSON.parse(localStorage.getItem("micro-prog")||"null");if(c&&typeof c==="object")for(const[k,v]of Object.entries(c)){const n=norm(v);if(n&&BYID[k])prog[k]=n}}catch(e){}
 try{if(!Object.keys(prog).length){const c=JSON.parse(localStorage.getItem("micro-done")||"{}");for(const[k,v]of Object.entries(c||{})){const n=norm(v);if(n&&BYID[k])prog[k]=n}}}catch(e){}
-function cache(){try{localStorage.setItem("micro-prog",JSON.stringify(prog))}catch(e){}}
+try{meta=normMeta(JSON.parse(localStorage.getItem("micro-meta")||"null"))}catch(e){}
+let muted=false;try{muted=localStorage.getItem("micro-mute")==="1"}catch(e){}
+
+function cache(){try{localStorage.setItem("micro-prog",JSON.stringify(prog));localStorage.setItem("micro-meta",JSON.stringify(meta))}catch(e){}}
+async function persist(id){cache();if(col){try{await col.doc(id).set(prog[id])}catch(e){toast("Couldn't save to your account. It's kept in this browser.")}}}
+let metaAt=0;function persistMeta(){cache();metaAt=Date.now();if(col)col.doc("meta").set(meta).catch(()=>{})}
 
 const isDone=id=>!!prog[id]?.day;
 const solved=id=>(prog[id]?.lv||[]).filter(Boolean).length;
+const revDue=id=>isDone(id)&&prog[id].rv&&prog[id].rv.due<=today();
 function unlocked(x){const list=ALL.filter(a=>a.u.p===x.u.p),i=list.indexOf(x);return i===0||isDone(list[i-1].id)}
+const boostOn=()=>meta.boost>Date.now();
+function addDay(){const t=today();if(!meta.days.includes(t)){meta.days.push(t);if(meta.days.length>800)meta.days=meta.days.slice(-800)}}
 
 function stats(){
-  const days=new Set();let xp=0;
+  const days=new Set(meta.days);let xp=Math.round(meta.bonus);
   for(const v of Object.values(prog))v.lv.forEach((d,i)=>{if(d){days.add(d);xp+=XPL[i]}});
-  const t=today();let d=days.has(t)?t:shift(t,-1),s=0;
-  while(days.has(d)){s++;d=shift(d,-1)}
-  let best=0,run=0,prev=null;for(const x of[...days].sort()){run=prev&&shift(prev,1)===x?run+1:1;best=Math.max(best,run);prev=x}
-  return {days,t,s,best,xp,active:days.has(t)};
+  const t=today(),sorted=[...days].sort(),frozen=new Set();
+  let run=0,best=0,fr=0;
+  if(sorted.length){for(let d=sorted[0];d<=t;d=shift(d,1)){
+    if(days.has(d)){run++;if(run%7===0)fr=Math.min(2,fr+1)}
+    else if(d===t){}
+    else if(run>0&&fr>0){fr--;frozen.add(d)}
+    else run=0;
+    best=Math.max(best,run)}}
+  return {days,frozen,t,s:run,best,xp,fr,active:days.has(t),savedYesterday:frozen.has(shift(t,-1))};
 }
 
+/* ================= feedback: sound, buzz, confetti ================= */
+let ac=null;
+function tone(fs,dur=.09,type="sine",vol=.16){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+k*dur;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur*1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*2)})}catch(e){}}
+const SND={ok:()=>tone([784,1175]),no:()=>tone([233,196],.13,"triangle",.2),combo:()=>tone([523,659,784,1047],.07),win:()=>tone([523,659,784,1047,1319],.09),chest:()=>tone([1047,1319,1568,2093,2637],.06,"triangle")};
+const buzz=p=>{if(!muted)try{navigator.vibrate?.(p)}catch(e){}};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(n=120){
+  if(reduce)return;const cv=$("fx"),c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cols=["#58cc02","#1cb0f6","#ff9600","#ffc800","#ce82ff","#ff4b4b"];
+  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:cols[Math.random()*6|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  const t0=performance.now();(function f(t){const k=(t-t0)/1700;c.clearRect(0,0,W,H);if(k>1)return;
+    for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;c.save();c.globalAlpha=1-k*k;c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);c.restore()}
+    requestAnimationFrame(f)})(t0);
+}
+let shownXP=null;
+function countXP(to){const from=shownXP??to;shownXP=to;if(from===to||reduce){$("xTop").textContent=to;$("xBig").textContent=to;return}
+  const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));$("xTop").textContent=v;$("xBig").textContent=v;if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ================= achievements ================= */
+const ACH=[
+ {id:"first",n:"First step",d:"Solve your first exercise",c:"#58cc02",i:`<path d="M24 34l6 6 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,ok:s=>s.xp>0},
+ {id:"c1",n:"Concept crowned",d:"Finish all 5 levels of a concept",c:"#ffc800",i:`<path d="M18 26l7 5 7-10 7 10 7-5-3 16H21z" fill="#fff"/>`,ok:s=>s.done>=1},
+ {id:"ext",n:"Extremist",d:"Solve an Extreme exercise",c:"#ce82ff",i:`<path d="M32 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/>`,ok:()=>Object.values(prog).some(v=>v.lv[4])},
+ {id:"s3",n:"On fire",d:"Reach a 3-day streak",c:"#ff9600",i:`<g transform="translate(16 14) scale(1)">${FLAME("#fff","#ffe08a")}</g>`,ok:s=>s.best>=3},
+ {id:"s7",n:"Week warrior",d:"Reach a 7-day streak",c:"#ff4b4b",i:`<text x="32" y="41" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="#fff">7</text>`,ok:s=>s.best>=7},
+ {id:"s30",n:"Unstoppable",d:"Reach a 30-day streak",c:"#ff4b4b",i:`<text x="32" y="41" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#fff">30</text>`,ok:s=>s.best>=30},
+ {id:"ch",n:"Perfect chapter",d:"Finish every concept of a chapter",c:"#1cb0f6",i:`<path d="M20 20c5-2 9-2 12 1v22c-3-3-7-3-12-1zM44 20c-5-2-9-2-12 1v22c3-3 7-3 12-1z" fill="#fff"/>`,ok:()=>UNITS.some(u=>ALL.filter(x=>x.u===u).every(x=>isDone(x.id)))},
+ {id:"combo",n:"Combo ×10",d:"Answer 10 in a row correctly",c:"#ff9600",i:`<text x="32" y="40" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#fff">×10</text>`,ok:()=>meta.maxCombo>=10},
+ {id:"fix",n:"Bug fixer",d:"Fix 10 errors from the notebook",c:"#ff4b4b",i:`<rect x="22" y="20" width="20" height="24" rx="3" fill="#fff"/><path d="M26 32l4 4 8-8" stroke="#ff4b4b" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,ok:()=>meta.fixed>=10},
+ {id:"rev",n:"Memory keeper",d:"Pass 5 spaced reviews",c:"#00cd9c",i:`<circle cx="32" cy="32" r="11" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 26v6l4 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,ok:()=>meta.reviews>=5},
+ {id:"lucky",n:"Lucky one",d:"Hit a lucky question",c:"#58cc02",i:`<path d="M32 22c-4-6-12-2-8 4l8 8 8-8c4-6-4-10-8-4z" fill="#fff"/><path d="M32 34v10" stroke="#fff" stroke-width="3"/>`,ok:()=>meta.lucky>=1},
+ {id:"sim",n:"Exam ready",d:"Score 24/30 or more in a simulation",c:"#ce82ff",i:`<text x="32" y="40" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#fff">24+</text>`,ok:()=>Object.values(meta.sims).some(v=>v>=24)},
+ {id:"xp",n:"1000 XP",d:"Earn 1000 XP in total",c:"#1cb0f6",i:`<path d="M32 18l12 7.5v15L32 48l-12-7.5v-15z" fill="#fff"/>`,ok:s=>s.xp>=1000},
+ {id:"p1",n:"First partial done",d:"Finish every concept of Part 1",c:"#58cc02",i:`<text x="32" y="41" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#fff">P1</text>`,ok:()=>ALL.filter(x=>x.u.p===1).every(x=>isDone(x.id))},
+ {id:"p2",n:"Second partial done",d:"Finish every concept of Part 2",c:"#2b70c9",i:`<text x="32" y="41" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#fff">P2</text>`,ok:()=>ALL.filter(x=>x.u.p===2).every(x=>isDone(x.id))}
+];
+let achReady=false;
+function checkAch(){
+  const st=stats(),s={xp:st.xp,best:st.best,done:ALL.filter(x=>isDone(x.id)).length};let fresh=[];
+  for(const a of ACH)if(!meta.ach.includes(a.id)&&a.ok(s)){meta.ach.push(a.id);fresh.push(a)}
+  if(fresh.length){persistMeta();if(achReady){const a=fresh[0];setTimeout(()=>{toast(`Achievement unlocked: ${a.n}`,BADGE(a.c,a.i));confetti(80);SND.win()},400)}}
+  achReady=true;
+}
+function renderAch(){
+  const g=$("agrid");g.replaceChildren(...ACH.map(a=>{const ok=meta.ach.includes(a.id),d=el("div",{cls:"ach"+(ok?"":" lock")});d.innerHTML=BADGE(a.c,a.i);d.append(el("b",{text:a.n}),el("span",{text:a.d}));return d}));
+  $("achN").textContent=`${meta.ach.length} of ${ACH.length} unlocked`;
+}
+
+/* ================= render ================= */
+function errList(onlyDue){const t=today();return Object.entries(meta.err).filter(([k,v])=>!onlyDue||v.due<=t).map(([k,v])=>{const[id,i]=k.split(":");return{id,i:+i,kind:"err",key:k,v}}).filter(e=>BANK.ex[e.id]?.[e.i])}
+function readiness(){let s=0;for(const x of ALL){if(isDone(x.id))s+=revDue(x.id)?.75:1;else s+=solved(x.id)/5*.6}return Math.round(100*s/ALL.length)}
 function renderTop(){
   const st=stats();
-  $("flameTop").innerHTML=st.active?ON:OFFF;$("flameBig").innerHTML=st.s?WHITE:OFFF;
+  $("flameTop").innerHTML=st.active?ON:OFFF;$("flameBig").innerHTML=st.s?WHITE:OFFF;$("iceTop").innerHTML=ICE();
   $("flameCard").classList.toggle("cold",!st.s);
-  $("sTop").textContent=st.s;$("sBig").textContent=st.s;
-  $("sMsg").textContent=st.active?"Streak safe for today. Keep going!":st.s?`Solve one exercise today to keep your ${st.s}-day streak.`:"Solve one exercise today to start your streak.";
-  $("xTop").textContent=st.xp;$("xBig").textContent=st.xp;$("best").textContent=st.best;
+  $("sTop").textContent=st.s;$("sBig").textContent=st.s;$("fTop").textContent=st.fr;
+  $("sMsg").textContent=st.active?"Streak safe for today. Keep going!":st.savedYesterday&&st.s?`A streak freeze saved yesterday. Solve one exercise today to keep your ${st.s}-day streak.`:st.s?`Solve one exercise today to keep your ${st.s}-day streak.`:"Solve one exercise today to start your streak.";
+  $("frz").innerHTML=`<svg viewBox="0 0 32 32">${ICE()}</svg>`;$("frz").append(`${st.fr}/2 streak freezes`);$("frz").title="You earn one every 7 days in a row. A freeze covers a missed day.";
+  countXP(st.xp);$("best").textContent=st.best;
   const dn=ALL.filter(x=>isDone(x.id)).length;$("cBig").textContent=`${dn}/${ALL.length}`;
   for(const p of[1,2]){const l=ALL.filter(x=>x.u.p===p),n=l.filter(x=>isDone(x.id)).length;$("p"+p+"n").textContent=`${n}/${l.length} concepts`;$("p"+p+"b").style.width=(100*n/l.length)+"%"}
   const now=parse(st.t),dow=(now.getDay()+6)%7,mon=shift(st.t,-dow);
-  $("week").innerHTML=["M","T","W","T","F","S","S"].map((l,i)=>{const d=shift(mon,i),on=st.days.has(d);return `<div><span>${l}</span><i class="${on?"on":""}${d===st.t?" today":""}">${on?`<svg viewBox="0 0 32 32">${ON}</svg>`:""}</i></div>`}).join("");
+  $("week").innerHTML=["M","T","W","T","F","S","S"].map((l,i)=>{const d=shift(mon,i),on=st.days.has(d),ice=st.frozen.has(d);return `<div><span>${l}</span><i class="${on?"on":ice?"ice":""}${d===st.t?" today":""}" ${ice?'title="Saved by a streak freeze"':""}>${on?`<svg viewBox="0 0 32 32">${ON}</svg>`:ice?`<svg viewBox="0 0 32 32">${ICE("#fff","#1cb0f6")}</svg>`:""}</i></div>`}).join("");
+  // daily workout card
+  const plan=buildWorkout(),c={};plan.forEach(t=>c[t.kind]=(c[t.kind]||0)+1);
+  const parts=[c.review&&`${c.review} review`,c.err&&`${c.err} from your error notebook`,c.learn&&`${c.learn} new`,c.practice&&`${c.practice} practice`].filter(Boolean);
+  const doneToday=meta.wk===st.t;
+  $("dTitle").textContent=doneToday?"Workout done today ✓":"Today's workout";
+  $("dMsg").textContent=(doneToday?"Want another round? ":"")+`${plan.length} exercises picked for you: ${parts.join(", ")}.`;
+  $("dBtn").textContent=doneToday?"Another round":"Start";
+  // error notebook
+  const ed=errList(true).length,ea=errList(false).length;
+  $("eMsg").textContent=ea?`${ea} exercise${ea>1?"s":""} to fix, ${ed} due today. Each must be solved on two different days to leave the notebook.`:"Empty. Every wrong answer lands here until you solve it on two different days.";
+  $("eBtn").disabled=!ea;$("eBtn").textContent=ed?`Fix ${Math.min(ed,10)} errors`:ea?"Practise anyway":"Nothing to fix";
+  const sb=Object.entries(meta.sims).map(([p,v])=>`${p==="0"?"General":"Part "+p} ${v}/30`).join(" · ");
+  $("simMsg").textContent="10 mixed exercises (medium to extreme) in 25 minutes, graded out of 30."+(sb?` Best: ${sb}.`:"");
+  // countdown
+  $("cdDate").value=meta.exam||"";
+  if(meta.exam){const d=diff(st.t,meta.exam);$("cdDays").innerHTML="";$("cdDays").append(d>=0?String(d):"–",el("small",{text:d>1||d===0?(d===0?"days · it's today!":"days left"):d===1?"day left":"exam passed"}))}
+  else{$("cdDays").innerHTML="";$("cdDays").append(el("small",{text:"Set the exam date"}))}
+  const r=readiness();$("rdN").textContent=r+"%";$("rdB").style.width=r+"%";
+  // boost
+  const bb=$("boostbar");if(boostOn()){const m=Math.ceil((meta.boost-Date.now())/60000);bb.textContent=`Double XP active · ${m} min left`;bb.classList.add("show")}else bb.classList.remove("show");
 }
-
 function renderUnits(){
   const nexts=new Set([1,2].map(p=>ALL.find(x=>x.u.p===p&&!isDone(x.id)&&unlocked(x))).filter(Boolean));
   const frag=document.createDocumentFragment();let part=0;
@@ -333,138 +523,222 @@ function renderUnits(){
     sec.append(el("div",{cls:"unit"+(anyOpen?"":" lock")},[el("small",{text:`Chapter ${u.n}`}),el("h3",{text:u.t}),el("span",{cls:"pc",text:`${dn}/${items.length}`})]));
     const path=el("div",{cls:"path"});
     items.forEach((x,i)=>{
-      const d=isDone(x.id),op=unlocked(x),nx=nexts.has(x),n=solved(x.id);
-      const st=d?"done":op?"open":"lock";
-      const b=el("button",{cls:`node ${st}${nx?" next":""}`,"data-id":x.id,"aria-label":`${x.k}. ${d?"Done":op?`${n} of 5 levels solved`:"Locked"}`});
-      b.innerHTML=(nx?`<span class="bub">${n?"Continue":"Start"}</span>`:"")+(d?(x.ex?BOOK:CROWN):op?(x.ex?BOOK:STAR):LOCK);
+      const d=isDone(x.id),due=d&&revDue(x.id),op=unlocked(x),nx=nexts.has(x),n=solved(x.id);
+      const st=due?"due":d?"done":op?"open":"lock";
+      const b=el("button",{cls:`node ${st}${nx?" next":""}`,"data-id":x.id,"aria-label":`${x.k}. ${due?"Review due":d?"Done":op?`${n} of 5 levels solved`:"Locked"}`});
+      b.innerHTML=(nx?`<span class="bub">${n?"Continue":"Start"}</span>`:"")+(due?CRACK:d?(x.ex?BOOK:CROWN):op?(x.ex?BOOK:STAR):LOCK);
       const lab=el("span",{cls:"lab"},[x.k]);
       if(op){const pips=el("span",{cls:"pips","aria-hidden":"true"});(prog[x.id]?.lv||Array(5).fill(null)).forEach(v=>pips.append(el("i",{cls:v?"on":""})));lab.append(pips)}
-      lab.append(el("em",{text:d?`Done ${fmt(prog[x.id].day)}`:op?(n?`${n}/5 levels`:"5 levels · up to 80 XP"):"Locked"}));
+      lab.append(due?el("em",{cls:"due",text:"Review due · tap to refresh the crown"}):el("em",{text:d?`Done ${fmt(prog[x.id].day)} · next review ${fmt(prog[x.id].rv.due)}`:op?(n?`${n}/5 levels`:"5 levels · up to 80 XP"):"Locked"}));
       path.append(el("div",{cls:`row ${st}`,style:`--o:${OFF[i%8]}px`},[b,lab]));
     });
     sec.append(path);frag.append(sec);
   }
   $("units").replaceChildren(frag);
 }
-function fmt(s){const t=today();if(s===t)return"today";if(s===shift(t,-1))return"yesterday";return parse(s).toLocaleDateString(undefined,{day:"numeric",month:"short"})}
-function render(){renderTop();renderUnits()}
+function render(){renderTop();renderUnits();renderAch()}
 
 let tt=null;
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),3800)}
+function toast(msg,icon){const t=$("toast");t.innerHTML=icon||"";t.append(el("span",{text:msg}));t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),4200)}
 
-async function persist(id){
-  cache();
-  if(col){try{await col.doc(id).set(prog[id])}catch(e){toast("Couldn't save to your account. It's kept in this browser.")}}
+/* ================= session builders ================= */
+function reviewPair(id){const lv=shuffle([1,2,3,4]).slice(0,2);return lv.map(i=>({id,i,kind:"review"}))}
+function buildWorkout(){
+  const q=[],seen=new Set(),push=t=>{const k=t.id+":"+t.i;if(seen.has(k)||!BANK.ex[t.id]?.[t.i])return;seen.add(k);q.push(t)};
+  errList(true).sort((a,b)=>b.v.w-a.v.w).slice(0,2).forEach(push);
+  const due=ALL.filter(x=>revDue(x.id)).sort((a,b)=>prog[a.id].rv.due<prog[b.id].rv.due?-1:1)[0];
+  if(due)reviewPair(due.id).forEach(push);
+  const lanes=[1,2].map(p=>{const out=[];for(const x of ALL.filter(a=>a.u.p===p)){if(isDone(x.id))continue;if(!unlocked(x))break;(prog[x.id]?.lv||Array(5).fill(null)).forEach((v,i)=>{if(!v)out.push({id:x.id,i,kind:"learn"})});break}return out});
+  let k=0;while(q.length<5&&(lanes[0].length||lanes[1].length)){const l=lanes[k%2].length?lanes[k%2]:lanes[(k+1)%2];push(l.shift());k++}
+  const doneIds=shuffle(ALL.filter(x=>isDone(x.id)).map(x=>x.id));
+  for(const id of doneIds){if(q.length>=5)break;push({id,i:1+(Math.random()*4|0),kind:"practice"})}
+  return q.slice(0,5);
+}
+function buildSim(p){
+  const pool=ALL.filter(x=>p===0||x.u.p===p),q=[],seen=new Set();
+  while(q.length<10){const x=pool[Math.random()*pool.length|0],i=2+(Math.random()*3|0),key=x.id+":"+i;if(seen.has(key)||!BANK.ex[x.id]?.[i])continue;seen.add(key);q.push({id:x.id,i,kind:"sim"})}
+  return q;
 }
 
-/* ---------- lesson ---------- */
-let L=null; // {id, i, order, pick, state:'ask'|'ok'|'no'|'end', gotXP, celeAfter}
-function openLesson(id){
-  const x=BYID[id];if(!x)return;
-  const lv=prog[id]?.lv||[];const first=lv.findIndex(v=>!v);
-  L={id,i:first<0?0:first,state:"ask",pick:null,celeAfter:false,opener:document.activeElement};
-  $("sheet").classList.add("show");document.body.style.overflow="hidden";drawQ();
+/* ================= lesson engine ================= */
+// S.mode: concept | queue | sim
+let S=null;
+function startConcept(id){const lv=prog[id]?.lv||[],f=lv.findIndex(v=>!v);openSheet({mode:"concept",id,i:f<0?0:f})}
+function startQueue(q,title,extra={}){if(!q.length){toast("Nothing to practise here yet.");return}openSheet({mode:"queue",queue:q,pos:0,title,...extra})}
+function startSim(p){openSheet({mode:"sim",queue:buildSim(p),pos:0,part:p,title:p===0?"General exam simulation":`Part ${p} simulation`,end:Date.now()+25*60000,right:0})}
+function openSheet(o){
+  S={...o,state:"ask",pick:null,combo:0,xp:0,right:o.right||0,answered:0,rev:{},opener:document.activeElement,solvedNow:false,celeAfter:false};
+  $("sheet").classList.add("show");document.body.style.overflow="hidden";
+  if(S.mode==="sim"){S.tick=setInterval(()=>{const t=$("simT");if(!S){return}const ms=S.end-Date.now();if(ms<=0){clearInterval(S.tick);finishSim(true)}else if(t)t.textContent=`${Math.floor(ms/60000)}:${pad(Math.floor(ms/1000)%60)}`},500)}
+  drawQ();
 }
-function closeLesson(){
-  if(!L)return;const had=L.solvedNow,op=L.opener;L=null;
+function closeSheet(){
+  if(!S)return;const had=S.solvedNow,op=S.opener;clearInterval(S.tick);S=null;
   $("sheet").classList.remove("show");document.body.style.overflow="";render();
   op?.focus?.({preventScroll:true});
-  if(had&&Math.random()<.45)setTimeout(()=>showTF(),900);
+  if(had&&Math.random()<.4)setTimeout(()=>showTF(),900);
 }
-function drawProg(){$("lProg").style.width=(100*solved(L.id)/5)+"%"}
+const task=()=>S.mode==="concept"?{id:S.id,i:S.i,kind:"learn"}:S.queue[S.pos];
+function drawProg(){const p=S.mode==="concept"?solved(S.id)/5:S.pos/S.queue.length;$("lProg").style.width=(100*p)+"%"}
+function drawCombo(pop){const c=$("combo");c.innerHTML=S.combo>=2?`<svg viewBox="0 0 32 32">${ON}</svg>×${S.combo}`:"";if(pop){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}}
+const comboMult=c=>c>=10?2:c>=5?1.5:c>=3?1.25:1;
 function drawQ(){
-  const x=BYID[L.id],it=(BANK.ex[L.id]||[])[L.i];drawProg();
+  const tk=task(),x=BYID[tk.id],it=(BANK.ex[tk.id]||[])[tk.i];drawProg();drawCombo();
   const body=$("pBody"),foot=$("pFoot");body.replaceChildren();foot.className="pf";foot.replaceChildren();
   if(!it){body.append(el("p",{text:"No exercise found."}));return}
-  body.append(el("div",{cls:"ctitle",text:`Chapter ${x.u.n} · ${x.k}`}));
-  const lv=el("div",{cls:"lvls",role:"tablist","aria-label":"Levels"});
-  LV.forEach((n,i)=>lv.append(el("button",{cls:prog[L.id]?.lv[i]?"ok":"","aria-current":String(i===L.i),onclick:()=>{L.i=i;L.state="ask";L.pick=null;drawQ()}},[n])));
-  body.append(lv);
-  const tag=el("div",{cls:"tag",style:`--lc:${LVC[L.i]}`},[`Level ${L.i+1} · ${LV[L.i]} · +${XPL[L.i]} XP`]);
+  const head=el("div",{cls:"ctitle"});
+  if(S.mode!=="concept"){const[kn,kc]=KIND[tk.kind];head.append(el("span",{cls:"kind",style:`--kc:${kc}`,text:kn}),`${S.pos+1} of ${S.queue.length} · `)}
+  head.append(`Ch ${x.u.n} · ${x.k}`);
+  if(S.mode==="sim"){const ms=S.end-Date.now();head.append(el("span",{cls:"timer",id:"simT",text:`${Math.floor(ms/60000)}:${pad(Math.floor(ms/1000)%60)}`}))}
+  body.append(head);
+  if(S.mode==="concept"){
+    const lv=el("div",{cls:"lvls","aria-label":"Levels"});
+    LV.forEach((n,i)=>lv.append(el("button",{cls:prog[S.id]?.lv[i]?"ok":"","aria-current":String(i===S.i),onclick:()=>{S.i=i;S.state="ask";S.pick=null;S.order=null;drawQ()}},[n])));
+    body.append(lv);
+  }
+  const tag=el("div",{cls:"tag",style:`--lc:${LVC[tk.i]}`},[`Level ${tk.i+1} · ${LV[tk.i]}`]);
   if(it.src)tag.append(el("em",{text:it.src}));
-  if(prog[L.id]?.lv[L.i])tag.append(el("em",{text:"solved"}));
+  if(meta.err[tk.id+":"+tk.i])tag.append(el("em",{text:"in your error notebook"}));
   body.append(tag,el("div",{cls:"q",id:"qText",text:it.q}));
   const check=el("button",{cls:"btn",text:"Check",disabled:""});
   if(it.t==="m"){
-    if(!L.order||L.orderFor!==L.id+L.i){L.order=shuffle(it.o.map((_,k)=>k));L.orderFor=L.id+L.i}
+    const of=tk.id+tk.i+S.pos;if(!S.order||S.orderFor!==of){S.order=shuffle(it.o.map((_,k)=>k));S.orderFor=of}
     const box=el("div",{cls:"opts"});
-    L.order.forEach(k=>box.append(el("button",{cls:"opt","data-k":k,"aria-pressed":"false",onclick:e=>{if(L.state!=="ask")return;L.pick=k;box.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));check.disabled=false}},[it.o[k]])));
+    S.order.forEach(k=>box.append(el("button",{cls:"opt","data-k":k,"aria-pressed":"false",onclick:()=>{if(S.state!=="ask")return;S.pick=k;box.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));check.disabled=false}},[it.o[k]])));
     body.append(box);
   }else{
     const inp=el("input",{type:"text",inputmode:"decimal",autocomplete:"off","aria-label":"Your answer",placeholder:"Type a number"});
-    inp.addEventListener("input",()=>{L.pick=inp.value;check.disabled=!inp.value.trim()});
-    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!check.disabled&&L.state==="ask")check.click()});
+    inp.addEventListener("input",()=>{S.pick=inp.value;check.disabled=!inp.value.trim()});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!check.disabled&&S.state==="ask")check.click()});
     body.append(el("div",{cls:"num"},[inp]),el("p",{cls:"hint",text:"Numbers only. Decimals with a point or comma; fractions like 1/3 are fine. Small rounding differences are accepted."}));
     setTimeout(()=>inp.focus(),50);
   }
-  check.addEventListener("click",()=>grade(it,check));
-  const skip=el("button",{cls:"btn ghost",text:"Skip",onclick:()=>{L.i=nextLevel(L.i);L.state="ask";L.pick=null;drawQ()}});
+  check.addEventListener("click",()=>grade(tk,it));
+  const skip=el("button",{cls:"btn ghost",text:"Skip",onclick:()=>{if(S.mode==="concept"){S.i=nextLevel(S.i);S.state="ask";S.pick=null;drawQ()}else{record(tk,false,true);advance()}}});
   foot.append(el("div",{cls:"fb"}),el("div",{cls:"acts"},[skip,check]));
 }
-function nextLevel(from){const lv=prog[L.id]?.lv||[];for(let k=1;k<=5;k++){const j=(from+k)%5;if(!lv[j])return j}return(from+1)%5}
+function nextLevel(from){const lv=prog[S.id]?.lv||[];for(let k=1;k<=5;k++){const j=(from+k)%5;if(!lv[j])return j}return(from+1)%5}
 function parseNum(s){
   s=String(s).trim().replace(/^=/,"").replace(/[€$%\s]/g,"");
   if(s.includes(",")&&s.includes("."))s=s.replace(/,/g,"");else s=s.replace(",",".");
   const f=s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/);if(f){const a=+f[1],b=+f[2];return b?a/b:NaN}
   return s===""?NaN:Number(s);
 }
-async function grade(it,btn){
-  if(L.state!=="ask")return;
-  let ok,right;
-  if(it.t==="m"){ok=L.pick===0;right=it.o[0];
-    $("pBody").querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.k;if(k===0)b.classList.add("right");else if(k===L.pick)b.classList.add("wrong");b.disabled=true});
-  }else{const v=parseNum(L.pick);ok=Number.isFinite(v)&&Math.abs(v-it.a)<=it.tol+1e-9;right=fmtNum(it.a);const inp=$("pBody").querySelector("input");if(inp)inp.readOnly=true}
-  L.state=ok?"ok":"no";
-  const foot=$("pFoot");foot.className="pf "+(ok?"ok":"no");
-  let gained=0,finished=false;
-  if(ok&&!prog[L.id]?.lv[L.i]){
-    const before=stats();const t=today();
-    const p=prog[L.id]||{lv:Array(5).fill(null),day:null,at:0};p.lv[L.i]=t;p.at=Date.now();
-    if(p.lv.every(Boolean)&&!p.day){p.day=t;finished=true}
-    prog[L.id]=p;gained=XPL[L.i];L.solvedNow=true;persist(L.id);renderTop();drawProg();
-    if(!before.active)L.celeAfter=true;
+// bookkeeping for one answer; returns {gained, perks, finished}
+function record(tk,ok,skipped){
+  const t=today(),key=tk.id+":"+tk.i,out={gained:0,perks:[],finished:false};
+  if(S.mode!=="concept")S.answered++;
+  // spaced review result for this concept
+  if(tk.kind==="review"){const r=S.rev[tk.id]=S.rev[tk.id]||{ok:true,n:0};r.n++;if(!ok)r.ok=false;
+    if(r.n>=2){const p=prog[tk.id];if(p?.rv){if(r.ok){p.rv.n=Math.min(INT.length-1,p.rv.n+1);p.rv.due=shift(t,INT[p.rv.n]);meta.reviews++;out.perks.push(["Review passed · next in "+INT[p.rv.n]+" days","#00a47d"])}else{p.rv={n:0,due:shift(t,1)};out.perks.push(["Review failed · back tomorrow","#ea2b2b"])}persist(tk.id)}}}
+  if(!ok){
+    S.combo=0;const e=meta.err[key];meta.err[key]={c:0,due:shift(t,1),w:(e?.w||0)+1};
+    if(!skipped&&S.mode==="queue"&&(tk.kind==="learn"||tk.kind==="err"||tk.kind==="practice")&&!tk.re){S.queue.splice(Math.min(S.pos+3,S.queue.length),0,{...tk,re:true});out.perks.push(["It will come back in a moment","#1899d6"])}
+    persistMeta();return out;
   }
-  const fb=foot.querySelector(".fb");fb.replaceChildren(...[
-    el("b",{text:ok?(gained?`Correct! +${gained} XP`:"Correct!"):"Not quite."}),
+  S.combo++;meta.maxCombo=Math.max(meta.maxCombo,S.combo);if(S.mode==="sim")S.right++;
+  const before=stats();
+  let base=0,learnNew=false;
+  if(tk.kind==="learn"||S.mode==="concept"){
+    if(!prog[tk.id]?.lv[tk.i]){learnNew=true;base=XPL[tk.i];const p=prog[tk.id]||{lv:Array(5).fill(null),day:null,at:0};p.lv[tk.i]=t;p.at=Date.now();
+      if(p.lv.every(Boolean)&&!p.day){p.day=t;p.rv={n:0,due:shift(t,1)};out.finished=true}prog[tk.id]=p;persist(tk.id)}
+  }else base=BASE[tk.kind]||0;
+  // error notebook progress
+  const e=meta.err[key];
+  if(e&&e.due<=t){e.c++;if(e.c>=2){delete meta.err[key];meta.fixed++;out.perks.push(["Fixed · out of the notebook","#58a700"])}else{e.due=shift(t,1);out.perks.push(["1 of 2 · solve it again tomorrow","#58a700"])}}
+  else if(e&&tk.kind==="err"){out.perks.push(["Solve it again tomorrow to clear it","#58a700"])}
+  // multipliers
+  if(base>0){
+    let m=comboMult(S.combo);if(m>1)out.perks.push([`Combo ×${m}`,"#e07b00"]);
+    if(boostOn()){m*=2;out.perks.push(["Double XP","#a568cc"])}
+    if(Math.random()<1/8){m*=2;meta.lucky++;out.perks.push(["Lucky question ×2!","#58a700"]);out.lucky=true}
+    const total=Math.round(base*m);out.gained=total;meta.bonus+=total-(learnNew?base:0);S.xp+=total;
+  }
+  addDay();persistMeta();S.solvedNow=true;
+  if(!before.active)S.celeAfter=true;
+  return out;
+}
+function grade(tk,it){
+  if(S.state!=="ask")return;
+  let ok,right;
+  if(it.t==="m"){ok=S.pick===0;right=it.o[0];
+    $("pBody").querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.k;if(k===0)b.classList.add("right");else if(k===S.pick)b.classList.add("wrong");b.disabled=true});
+  }else{const v=parseNum(S.pick);ok=Number.isFinite(v)&&Math.abs(v-it.a)<=it.tol+1e-9;right=fmtNum(it.a);const inp=$("pBody").querySelector("input");if(inp)inp.readOnly=true}
+  S.state=ok?"ok":"no";
+  const r=record(tk,ok,false);renderTop();drawProg();drawCombo(ok&&[3,5,10].includes(S.combo));
+  if(ok){if([3,5,10].includes(S.combo)){SND.combo();confetti(50)}else SND.ok();buzz(25);if(r.lucky)confetti(60)}else{SND.no();buzz([50,40,50])}
+  const foot=$("pFoot");foot.className="pf "+(ok?"ok":"no");
+  const perks=el("div",{cls:"perks"});r.perks.forEach(([t,c])=>perks.append(el("span",{style:`--pc:${c}`,text:t})));
+  foot.querySelector(".fb").replaceChildren(...[
+    el("b",{text:ok?(r.gained?`Correct! +${r.gained} XP`:"Correct!"):"Not quite."}),
     ok?null:el("p",{text:`Correct answer: ${right}`}),
-    it.ex?el("p",{cls:"why",text:it.ex}):null].filter(Boolean));
+    it.ex?el("p",{cls:"why",text:it.ex}):null,
+    r.perks.length?perks:null].filter(Boolean));
   const acts=foot.querySelector(".acts");acts.replaceChildren();
-  const cont=el("button",{cls:"btn"+(ok?"":" red"),text:"Continue",onclick:()=>{
-    if(L.celeAfter){L.celeAfter=false;celebrate(()=>after(finished))}else after(finished)}});
-  if(!ok)acts.append(el("button",{cls:"btn ghost",text:"Try again",onclick:()=>{L.state="ask";L.pick=null;L.order=null;drawQ()}}));
+  const cont=el("button",{cls:"btn"+(ok?"":" red"),text:"Continue",onclick:()=>{if(S.celeAfter){S.celeAfter=false;celebrate(()=>after(r.finished))}else after(r.finished)}});
+  if(!ok&&S.mode==="concept")acts.append(el("button",{cls:"btn ghost",text:"Try again",onclick:()=>{S.state="ask";S.pick=null;S.order=null;drawQ()}}));
   acts.append(cont);cont.focus();
+  if(r.finished&&S.mode!=="concept"){const x=BYID[tk.id];setTimeout(()=>{toast(`Concept complete: ${x.k}`,`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffc800"/><path d="M7 12l5 4 4-7 4 7 5-4-2 11H9z" fill="#fff"/></svg>`);confetti(90);SND.win()},250)}
 }
 function after(finished){
-  if(!L)return;
-  if(finished)return endScreen();
-  if(solved(L.id)===5){L.i=(L.i+1)%5}else L.i=nextLevel(L.i);
-  L.state="ask";L.pick=null;drawQ();
+  if(!S)return;
+  if(S.mode==="concept"){if(finished)return endConcept();S.i=solved(S.id)===5?(S.i+1)%5:nextLevel(S.i);S.state="ask";S.pick=null;drawQ();return}
+  advance();
 }
-function endScreen(){
-  const x=BYID[L.id];L.state="end";drawProg();
-  const list=ALL.filter(a=>a.u.p===x.u.p),nx=list[list.indexOf(x)+1];
-  $("pBody").replaceChildren(el("div",{cls:"done-scr"},[]));
-  const d=$("pBody").firstChild;
-  d.innerHTML=`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffc800"/><path d="M7 12l5 4 4-7 4 7 5-4-2 11H9z" fill="#fff"/></svg>`;
-  d.append(el("h2",{text:"Concept complete!"}),el("p",{text:`You solved all five levels of “${x.k}”.${nx?` Next up: ${nx.k}.`:" That was the last concept of this part."}`}));
+function advance(){S.pos++;S.state="ask";S.pick=null;if(S.pos>=S.queue.length)return S.mode==="sim"?finishSim(false):endQueue();drawQ()}
+
+/* ================= end screens and chest ================= */
+function chestBtn(where){
+  const b=el("button",{cls:"chest"});b.innerHTML=CHEST;b.append("Tap to open your chest");
+  b.addEventListener("click",()=>{const r=openChest();b.replaceWith(el("div",{cls:"prize",text:r}));},{once:true});
+  where.append(b);
+}
+function openChest(){
+  meta.chests++;let msg;
+  if(Math.random()<.65){const xp=[10,15,20,25,30,40,50][Math.random()*7|0];meta.bonus+=xp;msg=`+${xp} bonus XP`}
+  else{meta.boost=Math.max(Date.now(),meta.boost)+15*60000;msg="Double XP for 15 minutes!"}
+  persistMeta();renderTop();confetti(110);SND.chest();buzz([20,30,20]);checkAch();return msg;
+}
+function endShell(svg,title,text,sum){
+  S.state="end";$("lProg").style.width="100%";$("combo").innerHTML="";
+  const d=el("div",{cls:"end"});d.innerHTML=svg;d.append(el("h2",{text:title}),el("p",{text}));
+  if(sum){const s=el("div",{cls:"sum"});sum.forEach(([b,l])=>s.append(el("div",{},[el("b",{text:b}),el("span",{text:l})])));d.append(s)}
+  $("pBody").replaceChildren(d);return d;
+}
+function endConcept(){
+  const x=BYID[S.id],list=ALL.filter(a=>a.u.p===x.u.p),nx=list[list.indexOf(x)+1];
+  const d=endShell(`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffc800"/><path d="M7 12l5 4 4-7 4 7 5-4-2 11H9z" fill="#fff"/></svg>`,"Concept complete!",`You solved all five levels of “${x.k}”. It will come back for a quick review tomorrow.${nx?` Next up: ${nx.k}.`:""}`);
+  chestBtn(d);confetti(120);SND.win();checkAch();
   const foot=$("pFoot");foot.className="pf";foot.replaceChildren(el("div",{cls:"acts"},[
-    el("button",{cls:"btn ghost",text:"Back to path",onclick:closeLesson}),
-    nx?el("button",{cls:"btn",text:"Next concept",onclick:()=>{const op=L.opener;closeLesson();openLesson(nx.id);if(L)L.opener=op}}):null]));
-  foot.querySelector(".btn:last-child").focus();
+    el("button",{cls:"btn ghost",text:"Back to path",onclick:closeSheet}),
+    nx?el("button",{cls:"btn",text:"Next concept",onclick:()=>{const op=S.opener;closeSheet();startConcept(nx.id);if(S)S.opener=op}}):null]));
+}
+function endQueue(){
+  const isWk=S.workout;if(isWk)meta.wk=today(),persistMeta();
+  const d=endShell(TROPHY,isWk?"Workout complete!":"Session complete!",isWk?"Nice work. Your chest is waiting.":"Good job. Keep the notebook short.",[[`+${S.xp}`,"XP earned"],[String(stats().s),"day streak"]]);
+  if(isWk)chestBtn(d);SND.win();confetti(100);checkAch();
+  $("pFoot").className="pf";$("pFoot").replaceChildren(el("div",{cls:"acts"},[el("button",{cls:"btn",text:"Done",onclick:closeSheet})]));
+}
+function finishSim(timeout){
+  if(!S||S.state==="end")return;clearInterval(S.tick);
+  const grade=Math.round(S.right*3),k=String(S.part);meta.sims[k]=Math.max(meta.sims[k]||0,grade);persistMeta();
+  const d=endShell(TROPHY,`${grade}/30`,(timeout?"Time is up. ":"")+`You got ${S.right} of ${S.queue.length} right. Wrong answers went into your error notebook.`,[[`${S.right}/${S.queue.length}`,"correct"],[`+${S.xp}`,"XP earned"],[`${meta.sims[k]}/30`,"best"]]);
+  if(grade>=18){confetti(120);SND.win()}checkAch();void d;
+  $("pFoot").className="pf";$("pFoot").replaceChildren(el("div",{cls:"acts"},[el("button",{cls:"btn ghost",text:"Close",onclick:closeSheet}),el("button",{cls:"btn purple",text:"Try again",onclick:()=>{const p=S.part;closeSheet();startSim(p)}})]));
 }
 function celebrate(then){
   const st=stats();$("flameCele").innerHTML=ON;$("cN").textContent=st.s;
   $("cMsg").textContent=st.s>1?`${st.s} days in a row. Come back tomorrow to keep it going.`:"Your streak has started. Come back tomorrow to keep it going.";
-  $("cele").classList.add("show");$("cOk").focus();celeThen=then;
+  $("cele").classList.add("show");$("cOk").focus();celeThen=then;confetti(140);SND.win();buzz([30,40,30,40,60]);
 }
 let celeThen=null;
 $("cOk").addEventListener("click",()=>{$("cele").classList.remove("show");const f=celeThen;celeThen=null;f&&f()});
 
-/* ---------- true / false pop-ups ---------- */
+/* ================= true / false pop-ups ================= */
 let tfCur=null,tfSeen=[];
 function tfPool(){const out=[];for(const x of ALL)if(solved(x.id)||isDone(x.id))(BANK.tf[x.id]||[]).forEach((q,i)=>out.push({x,q,key:x.id+":"+i}));return out}
 function showTF(manual){
-  if(!manual&&(L||$("tfw").classList.contains("show")||$("cele").classList.contains("show")))return;
+  if(!manual&&(S||$("tfw").classList.contains("show")||$("cele").classList.contains("show")))return;
   const pool=tfPool();
   if(!pool.length){if(manual)toast("Solve a few exercises first: review questions come from concepts you have practised.");return}
   let cand=pool.filter(p=>!tfSeen.includes(p.key));if(!cand.length){tfSeen=[];cand=pool}
@@ -473,7 +747,7 @@ function showTF(manual){
   $("tfw").classList.add("show");$("tf").querySelector(".two .btn").focus();
 }
 function answerTF(v){
-  if(!tfCur)return;const ok=v===tfCur.q.v,r=$("tfRes");
+  if(!tfCur)return;const ok=v===tfCur.q.v,r=$("tfRes");ok?SND.ok():SND.no();
   r.className="res "+(ok?"ok":"no");$("tfVerdict").textContent=(ok?"Right! ":"Not quite. ")+`It is ${tfCur.q.v?"true":"false"}.`;
   $("tfWhy").textContent=tfCur.q.w||"";$("tfSrc").textContent=tfCur.q.src?`Source: ${tfCur.q.src}`:"";
   $("tf").classList.add("ans");$("tfNext").focus();
@@ -485,20 +759,27 @@ $("tfClose").addEventListener("click",closeTF);
 $("tfw").addEventListener("click",e=>{if(e.target===$("tfw"))closeTF()});
 $("reviewBtn").addEventListener("click",()=>showTF(true));
 
-/* ---------- wiring ---------- */
+/* ================= wiring ================= */
 $("units").addEventListener("click",e=>{
   const b=e.target.closest(".node");if(!b)return;const x=BYID[b.dataset.id];
-  if(!unlocked(x)){const list=ALL.filter(a=>a.u.p===x.u.p),prev=list[list.indexOf(x)-1];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");toast(`Locked. Finish “${prev.k}” (chapter ${prev.u.n}) first.`);return}
-  openLesson(x.id);
+  if(!unlocked(x)){const list=ALL.filter(a=>a.u.p===x.u.p),prev=list[list.indexOf(x)-1];b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");SND.no();toast(`Locked. Finish “${prev.k}” (chapter ${prev.u.n}) first.`);return}
+  if(revDue(x.id))startQueue(reviewPair(x.id),"Review");else startConcept(x.id);
 });
-$("xBtn").addEventListener("click",closeLesson);
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("cele").classList.contains("show"))$("cOk").click();else if($("tfw").classList.contains("show"))closeTF();else if(L)closeLesson()});
-addEventListener("claude:export",e=>e.detail.setRows("#units",ALL.map(x=>({Chapter:`${x.u.n}. ${x.u.t}`,Concept:x.k,"Levels solved":solved(x.id),Done:isDone(x.id)?prog[x.id].day:"",Locked:unlocked(x)?"no":"yes"}))));
+$("dBtn").addEventListener("click",()=>startQueue(buildWorkout(),"Today's workout",{workout:true}));
+$("eBtn").addEventListener("click",()=>{const d=errList(true);startQueue(shuffle(d.length?d:errList(false)).slice(0,10),"Error notebook")});
+document.querySelectorAll("[data-sim]").forEach(b=>b.addEventListener("click",()=>startSim(+b.dataset.sim)));
+$("cdDate").addEventListener("change",e=>{meta.exam=e.target.value||"";persistMeta();renderTop()});
+$("xBtn").addEventListener("click",()=>{if(S?.mode==="sim"&&S.state!=="end"&&S.answered>0){finishSim(false);return}closeSheet()});
+function drawMute(){$("muteBtn").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${muted?'<path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}</svg>`;$("muteBtn").setAttribute("aria-label",muted?"Sound off":"Sound on");$("muteBtn").setAttribute("aria-pressed",String(muted))}
+$("muteBtn").addEventListener("click",()=>{muted=!muted;try{localStorage.setItem("micro-mute",muted?"1":"0")}catch(e){}drawMute();if(!muted)SND.ok()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("cele").classList.contains("show"))$("cOk").click();else if($("tfw").classList.contains("show"))closeTF();else if(S)$("xBtn").click()});
+addEventListener("claude:export",e=>e.detail.setRows("#units",ALL.map(x=>({Chapter:`${x.u.n}. ${x.u.t}`,Concept:x.k,"Levels solved":solved(x.id),Done:isDone(x.id)?prog[x.id].day:"","Next review":isDone(x.id)?prog[x.id].rv.due:"",Locked:unlocked(x)?"no":"yes"}))));
+setInterval(()=>{if(!S)renderTop()},60000);
 
-render();
+drawMute();checkAch();render();
 setTimeout(()=>showTF(false),7000);
 
-/* ---------- account sync ---------- */
+/* ================= account sync ================= */
 (async()=>{
   const timer=setTimeout(()=>{if(!live)$("saveNote").textContent="Saved in this browser for now — still connecting to your account."},10000);
   try{
@@ -509,14 +790,17 @@ setTimeout(()=>showTF(false),7000);
     col=db.collection("data/users/"+uid);
     col.onSnapshot(snap=>{
       if(snap.metadata?.fromCache&&!snap.docs.length)return;
-      const next={};snap.docs.forEach(s=>{const n=norm(s.data());if(n&&BYID[s.id])next[s.id]=n});
+      const next={};let m=null;
+      snap.docs.forEach(s=>{if(s.id==="meta"){m=normMeta(s.data());return}const n=norm(s.data());if(n&&BYID[s.id])next[s.id]=n});
       if(!live&&!snap.metadata?.fromCache){
-        // keep anything done in this browser that the account does not have yet
         for(const[id,v]of Object.entries(prog)){const a=next[id];
           if(!a){next[id]=v;col.doc(id).set(v).catch(()=>{})}
-          else{let ch=false;const m={lv:a.lv.map((d,i)=>d||(v.lv[i]&&(ch=true,v.lv[i]))||null),day:a.day||v.day,at:Math.max(a.at,v.at)};if(m.lv.every(Boolean)&&!m.day){m.day=m.lv.slice().sort().pop();ch=true}if(ch){next[id]=m;col.doc(id).set(m).catch(()=>{})}}}
+          else{let ch=false;const mg={lv:a.lv.map((d,i)=>d||(v.lv[i]&&(ch=true,v.lv[i]))||null),day:a.day||v.day,at:Math.max(a.at,v.at),rv:a.rv||v.rv};if(mg.lv.every(Boolean)&&!mg.day){mg.day=mg.lv.slice().sort().pop();ch=true}if(mg.day&&!mg.rv)mg.rv={n:0,due:shift(mg.day,1)};if(ch){next[id]=mg;col.doc(id).set(mg).catch(()=>{})}}}
+        if(!m){m=meta;col.doc("meta").set(meta).catch(()=>{})}
+        else{m.days=[...new Set([...m.days,...meta.days])];m.bonus=Math.max(m.bonus,meta.bonus);m.ach=[...new Set([...m.ach,...meta.ach])];for(const[k,e]of Object.entries(meta.err))if(!m.err[k])m.err[k]=e;if(!m.exam)m.exam=meta.exam;col.doc("meta").set(m).catch(()=>{})}
       }
-      live=true;clearTimeout(timer);prog=next;cache();render();if(L)drawProg();
+      live=true;clearTimeout(timer);prog=next;if(m&&Date.now()-metaAt>4000)meta=m;cache();
+      if(!S)render();else{renderTop();drawProg()}
       $("saveNote").textContent="Saved to your account — your streak follows you on any device.";
     },()=>{clearTimeout(timer);$("saveNote").textContent="Couldn't reach your account. Progress is saved in this browser."});
   }catch(e){clearTimeout(timer);$("saveNote").textContent="Progress is saved in this browser."}
